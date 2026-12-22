@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ValueLedger — Deals &amp; 3,000+ Cal Meals</title>
+  <meta
+    name="description"
+    content="Visual fast-food deals, 3,000+ calorie meal comparison, Cal/$ bars, and loyalty points."
+  />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to deals</a>
+
+  <!-- Single slim caveats bar -->
+  <div class="status-bar" role="note" aria-label="Snapshot status and caveats">
+    <div class="container status-bar-inner">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="sample-status-pill">Manual snapshot · Dec 21, 2026 · Not live · Excl. tax &amp; travel</span>
+      <a class="status-link" href="#limits">Limits</a>
+    </div>
+  </div>
+  <div id="stale-snapshot-banner" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" id="top">
+        <img class="brand-icon" src="./favicon.svg" alt="" width="36" height="36" />
+        <span class="brand-name">ValueLedger</span>
+        <span class="brand-chip" id="header-date-chip">Dec 21</span>
+      </a>
+
+      <div class="location-switcher" role="group" aria-label="Select store area">
+        <button type="button" class="loc-pill is-active" data-location-filter="fredericksburg" aria-pressed="true">Fredericksburg</button>
+        <button type="button" class="loc-pill" data-location-filter="king-george" aria-pressed="false">King George</button>
+        <button type="button" class="loc-pill" data-location-filter="all" aria-pressed="false">All</button>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary sections">
+        <a href="#banners">Top</a>
+        <a href="#meal-target">3,000+ Cal</a>
+        <a href="#deals-directory">Deals</a>
+        <a href="#calorie-reference">Cal/$</a>
+        <a href="#nearby-chains">Nearby</a>
+        <a href="#loyalty-programs">Points</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Compact Visual Top Banners -->
+    <section class="band band-banners" id="banners" aria-labelledby="banners-heading">
+      <div class="container">
+        <div class="band-head">
+          <div class="band-title-group">
+            <h1 id="banners-heading">Top Deals</h1>
+            <span class="meta-chip meta-chip-loc" id="banners-area-chip">Fredericksburg</span>
+          </div>
+          <a class="head-jump-link" href="#meal-target">3,000+ Cal Meals &darr;</a>
+        </div>
+
+        <div id="featured-banners" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 2. Visual ≥3,000-Calorie Meal Comparison -->
+    <section class="band band-surface" id="meal-target" aria-labelledby="meal-target-heading">
+      <div class="container">
+        <div class="band-head">
+          <div class="band-title-group">
+            <h2 id="meal-target-heading">3,000+ Cal Meals</h2>
+            <span class="meta-chip meta-chip-warn">Min 3,000 Cal · No cap</span>
+          </div>
+          <details class="key-popover">
+            <summary>Limits</summary>
+            <p class="key-popover-body" id="meal-caveat-popover">
+              Pre-tax (except Domino's cart tax shown), excludes fees &amp; travel. Stacking unverified. No global minimum or exhaustive maximum claimed.
+            </p>
+          </details>
+        </div>
+
+        <div id="meal-comparison-content" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 3. Visual Deal Cards + Tight Filters -->
+    <section class="band" id="deals-directory" aria-labelledby="directory-heading">
+      <div class="container">
+        <div class="band-head">
+          <div class="band-title-group">
+            <h2 id="directory-heading">All Deals</h2>
+            <span class="meta-chip" id="offers-result-count" aria-live="polite">15</span>
+            <span class="meta-chip meta-chip-loc" id="deals-area-chip">Fredericksburg</span>
+          </div>
+          <details class="key-popover">
+            <summary>Icon key</summary>
+            <div class="key-popover-body icon-key" role="note" aria-label="Card icon and daypart legend">
+              <span><strong>🌐</strong> National ad</span>
+              <span><strong>👤</strong> Account/store</span>
+              <span><strong>🚫</strong> No delivery</span>
+              <span>
+                <strong>B/L/D/N</strong>:
+                <span class="key-on">● open</span>
+                <span class="key-off">✕ excluded</span>
+                <span class="key-unk">– unstated</span>
+              </span>
+            </div>
+          </details>
+        </div>
+
+        <div class="toolbar" role="region" aria-label="Filter deals">
+          <div class="toolbar-row">
+            <div class="pill-group" role="group" aria-label="Category">
+              <button type="button" class="pill is-active" data-category-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="pill" data-category-filter="combo" aria-pressed="false">Meals</button>
+              <button type="button" class="pill" data-category-filter="deal" aria-pressed="false">Deals</button>
+              <button type="button" class="pill" data-category-filter="loyalty" aria-pressed="false">Perks</button>
+            </div>
+
+            <div class="pill-group" id="food-type-filters" role="group" aria-label="Food type">
+              <button type="button" class="pill is-active" data-food-filter="all" aria-pressed="true">Any Food</button>
+              <button type="button" class="pill" data-food-filter="burger" aria-pressed="false">Burger</button>
+              <button type="button" class="pill" data-food-filter="chicken" aria-pressed="false">Chicken</button>
+              <button type="button" class="pill" data-food-filter="pizza" aria-pressed="false">Pizza</button>
+            </div>
+
+            <label class="search-wrap" for="offer-search">
+              <span class="sr-only">Search deals</span>
+              <input type="search" id="offer-search" placeholder="Search..." autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="toolbar-row toolbar-row-bottom">
+            <div class="pill-group" id="chain-filters" role="group" aria-label="Chain"></div>
+
+            <div class="toolbar-toggles">
+              <label class="toggle-chip" for="lunch-only-toggle" title="Hides offers verified unavailable at lunch; confirm store hours where dayparts are unstated">
+                <input type="checkbox" id="lunch-only-toggle" />
+                <span>Lunch not excluded (check hours)</span>
+              </label>
+              <label class="toggle-chip" for="verified-end-only">
+                <input type="checkbox" id="verified-end-only" />
+                <span>End date known</span>
+              </label>
+              <button type="button" class="reset-btn" id="reset-filters-btn" hidden>Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="offers-grid" id="offers-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 4. Visual Cal / $1 Bars -->
+    <section class="band band-surface" id="calorie-reference" aria-labelledby="calorie-heading">
+      <div class="container">
+        <div class="band-head">
+          <div class="band-title-group">
+            <h2 id="calorie-heading">Cal / $1</h2>
+            <span class="meta-chip meta-chip-warn">Unranked · Pretax</span>
+          </div>
+        </div>
+
+        <div class="cal-panel cal-panel-wide cal-panel-first" aria-labelledby="cal-pickup-heading">
+          <div class="cal-panel-head">
+            <h3 id="cal-pickup-heading">Fredericksburg Carryout &amp; Pickup</h3>
+            <span class="channel-tag tag-pickup" id="cal-pickup-tag">Fredericksburg</span>
+          </div>
+          <div id="cal-pickup-list" class="cal-pickup-grid" aria-live="polite"></div>
+        </div>
+
+        <div class="cal-split-grid">
+          <div class="cal-panel" aria-labelledby="cal-adv-heading">
+            <div class="cal-panel-head">
+              <h3 id="cal-adv-heading">National Ads</h3>
+              <span class="channel-tag tag-adv">Adv. Price</span>
+            </div>
+            <div id="cal-advertised-list" class="cal-bars-list" aria-live="polite"></div>
+          </div>
+
+          <div class="cal-panel" aria-labelledby="cal-local-heading">
+            <div class="cal-panel-head">
+              <h3 id="cal-local-heading">DC Reference (Dec 17)</h3>
+              <div class="filter-pills-inline" role="group" aria-label="Filter DC snapshots by channel">
+                <button type="button" class="pill pill-xs is-active" data-calorie-channel="all" aria-pressed="true">All</button>
+                <button type="button" class="pill pill-xs" data-calorie-channel="carryout" aria-pressed="false">Carryout</button>
+                <button type="button" class="pill pill-xs" data-calorie-channel="delivery" aria-pressed="false">Delivery</button>
+              </div>
+            </div>
+            <div id="calorie-grid" class="cal-bars-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Compact Nearby / Signed-Out Chains -->
+    <section class="band" id="nearby-chains" aria-labelledby="nearby-heading">
+      <div class="container">
+        <div class="band-head">
+          <div class="band-title-group">
+            <h2 id="nearby-heading">Nearby · Unverified</h2>
+            <span class="meta-chip meta-chip-warn">Not deals</span>
+          </div>
+        </div>
+
+        <div id="nearby-chains-grid" class="nearby-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 6. Points & Redemptions -->
+    <section class="band band-surface" id="loyalty-programs" aria-labelledby="loyalty-heading">
+      <div class="container">
+        <div class="band-head">
+          <div class="band-title-group">
+            <h2 id="loyalty-heading">Points &amp; Rewards</h2>
+            <span class="meta-chip meta-chip-warn">Unranked · Separate programs</span>
+          </div>
+        </div>
+
+        <div id="loyalty-quick-scan" aria-live="polite"></div>
+
+        <div id="redemption-snapshots" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="limits">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="./favicon.svg" alt="" width="24" height="24" class="footer-icon" />
+          <strong>ValueLedger</strong>
+          <span>· <span data-last-checked>Dec 21, 2026</span> · Manual snapshot (no automated feed)</span>
+        </div>
+        <div class="footer-drawers">
+          <details class="footer-details">
+            <summary>Limits &amp; caveats</summary>
+            <ul class="footer-list" id="disclaimers-list"></ul>
+          </details>
+          <details class="footer-details">
+            <summary>Update data</summary>
+            <ol class="footer-list">
+              <li>Edit <code>data/deals.json</code>.</li>
+              <li>Run <code>npm test &amp;&amp; npm run build</code>.</li>
+              <li>Preview with <code>npm run preview</code>.</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+      <p class="footer-legal">
+        Stacking unverified where not explicitly stated; verify prices, tax, and fees in each official app.
+      </p>
+    </div>
+  </footer>
+
+  <!--__DEALS_BOOTSTRAP__-->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
