@@ -1,0 +1,1739 @@
+{
+  "meta": {
+    "siteTitle": "ValueLedger",
+    "siteSubtitle": "Checked Deals, ≥3,000 Cal Meal Planner & Loyalty Ledger",
+    "datasetStatus": "Manually checked sample — not a live feed",
+    "lastChecked": "2026-12-21",
+    "appLastChecked": "2026-12-21",
+    "defaultLocation": "fredericksburg",
+    "locations": [
+      {
+        "id": "fredericksburg",
+        "label": "Fredericksburg",
+        "description": "Fredericksburg, VA area (545 Ferry Rd McDonald's, 91 Washington Sq Plaza Domino's, 411 Chatham Heights Rd Papa Johns, 1638 Carl D. Silver Pkwy BWW) plus unselected account offers."
+      },
+      {
+        "id": "king-george",
+        "label": "King George",
+        "description": "King George, VA area (5320 James Madison Pkwy Burger King, 16423 Commerce Dr Chick-fil-A, 5400 James Madison Pkwy KFC) plus unselected account offers."
+      },
+      {
+        "id": "all",
+        "label": "All Areas",
+        "description": "All checked Fredericksburg, King George, national, and store-unselected entries (kept clearly tagged by location)."
+      }
+    ],
+    "generalDisclaimers": [
+      "Manual snapshot checked Dec 21, 2026 — not a live feed. Offers, point tiers, local pricing, and store participation can change without notice.",
+      "Do not assume offers and rewards stack. Many inspected deals explicitly prohibit combining with other offers, coupons, rewards, or combo/meal deals; where unverified, check app terms.",
+      "All listed prices and calorie-per-dollar ratios are approximate and exclude sales tax, delivery/service fees, tips, and travel costs.",
+      "Fredericksburg and King George findings are kept separate; King George store prices or participation are never treated as Fredericksburg deals.",
+      "No global minimum cost is claimed for a ≥3,000-calorie meal (minimum 3,000 Cal, no upper cap) because several local store prices, combo eligibility rules, and exact item calories remain unverified."
+    ]
+  },
+  "mealComparison": {
+    "targetCalories": 3000,
+    "checkedDate": "2026-12-21",
+    "primaryLocation": "fredericksburg",
+    "heading": "≥3,000-Calorie Meal Comparison (Fredericksburg, Dec 21)",
+    "caveatBanner": "Lowest out-of-pocket practical options for one meal of at least 3,000 Cal (no upper cap) in Fredericksburg, VA. Excludes tax (except Domino's cart tax shown), fees, tips, and travel. Offers & rewards do not stack unless verified. No global minimum or exhaustive calorie maximum is claimed.",
+    "kingGeorgeNote": "Current ≥3,000 Cal (no upper cap) comparison is focused on Fredericksburg, VA. In King George, VA, Burger King's BOGO Original Chicken Sandwich ($5.49 pretax / 1,360 Cal at 5320 James Madison Pkwy) is below the 3,000 Cal minimum and limited to one offer per account per transaction; pairing extra paid items or comparing other King George stores requires additional local menu pricing.",
+    "candidates": [
+      {
+        "id": "meal-dominos-mix-match",
+        "locationScope": "fredericksburg",
+        "chain": "Domino's",
+        "chainColor": "#17569B",
+        "title": "Mix & Match — 2 Med. 12\" Hand-Tossed Extra Sausage & Extra Garlic Parm ($13.98)",
+        "store": "91 Washington Square Plaza Ste 105, Fredericksburg, VA 22405 (travel distance unverified)",
+        "status": "confirmed",
+        "statusLabel": "Confirmed Candidate · Cart Verified",
+        "outOfPocketLabel": "$13.98 ($15.56 w/ tax)",
+        "priceNumeric": 13.98,
+        "pointsUsed": "0 pts (10 pts on account; no reward available or used)",
+        "caloriesTotal": 5280,
+        "caloriesDisplay": "5,280 Cal (330/slice × 16 · ≥3,000 min met)",
+        "calPerDollarDisplay": "~378 Cal/$ pretax (~339 w/ tax)",
+        "channelMode": "Carryout cart verified & prepared; no order placed (travel distance unverified)",
+        "itemsSummary": "2× Med. 12\" hand-tossed pizzas, each with extra Italian sausage & extra garlic Parmesan sauce (no tomato sauce) at $6.99 ea: 330 Cal per 1/8 pizza × 16 slices = 5,280 Cal total (no upper cap). Other tests: sausage + beef w/ extra garlic Parm = 320 Cal/slice ($6.99); sausage + bacon = 320 Cal/slice ($7.99).",
+        "exclusions": "$13.98 subtotal + $1.58 tax = $15.56 carryout total, before travel (travel distance unverified). Highest found in these tests, NOT proof of an exhaustive maximum; Domino's Aug 2026 Nutrition Guide (p. 7) lists medium hand-tossed topping values and notes additional toppings change them. No reward available/used; cart prepared, no order placed. Not a global minimum while other local chains remain unverified.",
+        "source": "Domino's carryout cart (91 Washington Sq Plaza Ste 105) & Domino's Aug 2026 Nutrition Guide (p. 7)"
+      },
+      {
+        "id": "meal-papajohns-grand-papa",
+        "locationScope": "fredericksburg",
+        "chain": "Papa Johns",
+        "chainColor": "#006A4E",
+        "title": "Grand Papa Pizza (1 Carryout Pizza)",
+        "store": "411 Chatham Heights Rd, Fredericksburg, VA 22405",
+        "status": "confirmed",
+        "statusLabel": "Confirmed Candidate",
+        "outOfPocketLabel": "$14.99",
+        "priceNumeric": 14.99,
+        "pointsUsed": "0 pts",
+        "caloriesTotal": 3040,
+        "caloriesDisplay": "3,040 Cal",
+        "calPerDollarDisplay": "~203 Cal/$",
+        "channelMode": "Carryout pickup (in-store/carryout; 17.29 mi from ZIP 22485 search)",
+        "itemsSummary": "1× Grand Papa Pizza (380 Cal/slice × 8 slices)",
+        "exclusions": "Excludes sales tax and travel. Concrete confirmed candidate, not necessarily the overall cheapest once other local prices are checked.",
+        "source": "Papa Johns app carryout check (Dec 21, 2026)"
+      },
+      {
+        "id": "meal-mcdonalds-ferry-rd",
+        "locationScope": "fredericksburg",
+        "chain": "McDonald's",
+        "chainColor": "#B86B00",
+        "title": "545 Ferry Rd — 1 Reward/Deal + Paid Food OR 3× Adv. $5 Meals",
+        "store": "545 Ferry Rd, Fredericksburg, VA 22405",
+        "status": "conditional",
+        "statusLabel": "Conditional · Local Meal Prices & Stacking Unverified",
+        "outOfPocketLabel": "Varies ($15.00 adv. w/o pts)",
+        "priceNumeric": null,
+        "pointsUsed": "18,693 pts available (max 1 reward/offer per person/visit)",
+        "caloriesTotal": 2970,
+        "caloriesDisplay": "2,970 Cal (3× $5 Meals, no sauces — 30 Cal short of 3,000 min) or 580 Cal Big Mac + paid",
+        "calPerDollarDisplay": "~198 Cal/adv. $1 (if $5 honored)",
+        "channelMode": "Pickup vs. in-person: limit 1 offer or reward per person/visit on both mobile & kiosk/counter",
+        "itemsSummary": "Either 1× 7,000-pt Big Mac (580 Cal, saves $6.89 reg.) + paid items (local prices unverified), OR 3× advertised $5 McChicken Meals (2,970 Cal w/ small Coke, no sauces — needs 1+ sauces at 30–110 Cal ea to reach ≥3,000 Cal; local 545 Ferry Rd price unverified)",
+        "exclusions": "Cannot redeem multiple rewards or combine $1 fries deal with rewards/combo meals in one visit (limit 1 offer/person/visit). Excludes tax, travel, and sauces (+30–110 Cal each). 4,000-pt $3 off reward interaction with Meal Deals is unverified.",
+        "source": "McDonald's app (545 Ferry Rd) + official mcdonalds.com deals & nutrition (Dec 21, 2026)"
+      },
+      {
+        "id": "meal-bww-pick6-fredericksburg",
+        "locationScope": "fredericksburg",
+        "chain": "Buffalo Wild Wings",
+        "chainColor": "#D4A017",
+        "title": "Pick 6 Meal for Two ($19.99) + Unverified Dessert / Points",
+        "store": "1638 Carl D. Silver Parkway, Fredericksburg, VA (distance unverified)",
+        "status": "conditional",
+        "statusLabel": "Conditional · Stacking, Multi-Reward & Distance Unverified",
+        "outOfPocketLabel": "$19.99",
+        "priceNumeric": 19.99,
+        "pointsUsed": "5,652 pts (Blazin Member; none activated; 875-pt Cookie Skillet = 860 Cal / $8.49)",
+        "caloriesTotal": 2380,
+        "caloriesDisplay": "2,380 Cal before drinks (+~200–220 Cal for 2 std. 20 oz iced sodas)",
+        "calPerDollarDisplay": "~119 Cal/$ (before drinks)",
+        "channelMode": "Pickup at 1638 Carl D. Silver Pkwy; distance unverified; no reward activated, no order placed",
+        "itemsSummary": "2× All-American Cheeseburgers (820 ea) + 2× new Crispy Battered Fries (370 ea) = 2,380 Cal + 2 drinks (official BWW PDF p. 16: fountain soda calories are per 20 oz cup w/ standardized ice fill: 100–110 Cal regular sodas, 0 Cal diet/unsweetened; pickup cup/ice or bottles may vary). Adding Blazin' free dessert ($15+ min) or 875-pt Cookie Skillet (860 Cal) could top 3,240 Cal, but stacking is unverified.",
+        "exclusions": "Official BWW terms deduct points upon selecting a reward and each reward can only be used once. Multiple rewards per order and stacking with Blazin' free dessert or Pick 6 are unverified — do not treat as confirmed. Higher out-of-pocket ($19.99) than Papa Johns ($14.99); excludes tax, tips, and travel (distance unverified).",
+        "source": "BWW app (1638 Carl D. Silver Pkwy) & BWW Nutrition Guide (Nov 2026–Feb 2027)"
+      },
+      {
+        "id": "meal-unverified-chains",
+        "locationScope": "fredericksburg",
+        "chain": "Wendy's · BK · KFC · Chick-fil-A",
+        "chainColor": "#475569",
+        "title": "Other Fredericksburg Chains — Local Prices / Stores Unverified",
+        "store": "Fredericksburg area (no local store priced in app)",
+        "status": "unverified",
+        "statusLabel": "Incomplete / Unverified for Fredericksburg",
+        "outOfPocketLabel": "Unverified",
+        "priceNumeric": null,
+        "pointsUsed": "Wendy's 260 pts · BK 0 crowns · KFC/CFA signed out",
+        "caloriesTotal": null,
+        "caloriesDisplay": "Unverified local total",
+        "calPerDollarDisplay": "Unverified",
+        "channelMode": "In-app pickup/in-person rules vary; Wendy's & BK deals exclude delivery",
+        "itemsSummary": "Wendy's offers (Free 10-pc Nuggets, BOGO $1, $3 off $20+) cannot combine with each other, rewards, or combos; BK 426 Kings Hwy prices/participation unverified (King George BK kept separate); KFC & Chick-fil-A signed out.",
+        "exclusions": "Do not assume King George prices or unverified store participation apply in Fredericksburg. Excludes tax, fees, and travel.",
+        "source": "iPhone app checks (Dec 21, 2026)"
+      }
+    ]
+  },
+  "foodTypeOptions": [
+    { "id": "all", "label": "All Food Types" },
+    { "id": "burger", "label": "Burger" },
+    { "id": "chicken", "label": "Chicken" },
+    { "id": "pizza", "label": "Pizza" }
+  ],
+  "offers": [
+    {
+      "id": "papajohns-grand-papa-1499",
+      "area": "fredericksburg",
+      "areaLabel": "Fredericksburg",
+      "chain": "Papa Johns",
+      "chainColor": "#006A4E",
+      "category": "combo",
+      "categoryLabel": "Carryout Pizza",
+      "foodTypes": ["pizza"],
+      "featuredBanner": true,
+      "badgeText": "$14.99",
+      "shortTitle": "Grand Papa Pizza",
+      "title": "$14.99 Grand Papa Pizza (Carryout)",
+      "comboItems": [
+        { "icon": "pizza", "label": "8 Slices" },
+        { "icon": "pizza", "label": "3,040 Cal Total" }
+      ],
+      "dayparts": { "B": null, "L": null, "D": null, "N": null },
+      "daypartLabel": "Store hours vary",
+      "scopeType": "account",
+      "noDelivery": true,
+      "decisionChips": ["Carryout", "3,040 Cal", "0 pts"],
+      "summary": "Carryout Grand Papa Pizza for $14.99 at 411 Chatham Heights Rd, Fredericksburg (380 Cal per slice × 8 slices = 3,040 Cal total before tax; excludes travel).",
+      "pickupOfferCalPerDollar": {
+        "calories": 3040,
+        "priceUsd": 14.99,
+        "shortSub": "carryout · pretax · excl. travel",
+        "formulaText": "3,040 Cal / $14.99 = ~203 Cal/$",
+        "basisNote": "Papa Johns app carryout check at 411 Chatham Heights Rd, Fredericksburg, VA (17.29 mi from ZIP 22485 search) on Dec 21, 2026: 380 Cal/slice × 8 slices = 3,040 Cal for $14.99 pretax. Excludes tax and travel; concrete candidate, not necessarily the overall cheapest."
+      },
+      "lunchStatus": "eligible",
+      "lunchNote": "Carryout store hours vary",
+      "source": "Papa Johns app (411 Chatham Heights Rd, Fredericksburg)",
+      "sources": [
+        {
+          "label": "Papa Johns app — 411 Chatham Heights Rd, Fredericksburg (carryout)",
+          "url": null
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": null,
+      "endDateStatus": "unknown",
+      "endDateNote": "Expiry not verified",
+      "accountLocationDependence": "Selected store: 411 Chatham Heights Rd, Fredericksburg, VA 22405 (carryout; 17.29 mi from ZIP 22485 search); price and participation vary by store",
+      "bannerRestrictionShort": "Fredericksburg carryout · Excl. tax & travel · 3,040 Cal",
+      "dependenceLevel": "store-varies",
+      "stackingNote": "Stacking unverified; check terms. No points used.",
+      "restrictions": [
+        "Verified at 411 Chatham Heights Rd, Fredericksburg, VA 22405 (carryout).",
+        "380 Cal per slice × 8 slices = 3,040 Cal total before tax.",
+        "Excludes sales tax, extra toppings/dips, and travel.",
+        "Expiry date was not verified; price and participation vary by store."
+      ]
+    },
+    {
+      "id": "mcdonalds-free-fries-drink-daily",
+      "area": "fredericksburg",
+      "areaLabel": "Fredericksburg",
+      "chain": "McDonald's",
+      "chainColor": "#B86B00",
+      "category": "deal",
+      "categoryLabel": "App Deal",
+      "foodTypes": [],
+      "featuredBanner": true,
+      "badgeText": "Free Fries",
+      "shortTitle": "Med. Fries w/ Drink or Tea",
+      "title": "Free Medium Fries with Any-Size Soft Drink or Tea",
+      "comboItems": [
+        { "icon": "fries", "label": "Med. Fries (320)" },
+        { "icon": "drink", "label": "Any Drink/Tea" }
+      ],
+      "dayparts": { "B": false, "L": true, "D": null, "N": null },
+      "daypartLabel": "Excludes breakfast",
+      "scopeType": "account",
+      "noDelivery": false,
+      "decisionChips": ["1×/day", "545 Ferry Rd"],
+      "summary": "Free medium fries (320 Cal) with purchase of any-size soft drink or tea, once daily through Jan 3, 2027 (observed at 545 Ferry Rd, Fredericksburg).",
+      "lunchStatus": "eligible",
+      "lunchNote": "Not breakfast (lunch & later; check store hours)",
+      "source": "McDonald's app (545 Ferry Rd, Fredericksburg)",
+      "sources": [
+        {
+          "label": "McDonald's app — 545 Ferry Rd, Fredericksburg",
+          "url": null
+        },
+        {
+          "label": "Medium Fries nutrition (320 Cal)",
+          "url": "https://www.mcdonalds.com/us/en-us/product/medium-french-fries.html"
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": "2027-01-03",
+      "endDateStatus": "verified",
+      "endDateShort": "Expires Jan 3, 2027 · Cutoff unverified",
+      "endDateNote": "Expires Jan 3, 2027; exact cutoff unverified",
+      "accountLocationDependence": "Account & location dependent (selected pickup: 545 Ferry Rd, Fredericksburg, VA 22405)",
+      "bannerRestrictionShort": "Fredericksburg 545 Ferry Rd · 1×/day · Any drink/tea",
+      "dependenceLevel": "account-location",
+      "stackingNote": "Limit one offer per person/visit; do not assume combinable with rewards or other deals.",
+      "restrictions": [
+        "Once daily with purchase of any-size soft drink or tea.",
+        "Observed at 545 Ferry Rd, Fredericksburg, VA 22405 (account/location dependent).",
+        "Medium fries = 320 Cal (official mcdonalds.com); local drink price unverified.",
+        "Listed through Jan 3, 2027; exact cutoff time unverified."
+      ]
+    },
+    {
+      "id": "wendys-free-10pc-nuggets",
+      "area": "unselected",
+      "areaLabel": "Store Unselected",
+      "chain": "Wendy's",
+      "chainColor": "#C92A3E",
+      "category": "deal",
+      "categoryLabel": "App Offer",
+      "foodTypes": ["chicken"],
+      "featuredBanner": true,
+      "badgeText": "Free 10-pc",
+      "shortTitle": "Free 10-pc Nuggets",
+      "title": "Free 10-Piece Nuggets with Qualifying Purchase",
+      "comboItems": [
+        { "icon": "nuggets", "label": "10-pc Nuggets" },
+        { "icon": "bag", "label": "+ Qualifying Buy" }
+      ],
+      "dayparts": { "B": null, "L": null, "D": null, "N": null },
+      "daypartLabel": "Store hours vary",
+      "scopeType": "account",
+      "noDelivery": true,
+      "decisionChips": ["1×/visit", "No combo"],
+      "summary": "Free 10-piece nuggets with qualifying purchase through Jan 16, 2027 (excludes $7.99 Dave's Single combo & Frosty Key Tags; not for delivery; store unselected).",
+      "lunchStatus": "eligible",
+      "lunchNote": "No lunch exclusion noted (check store hours)",
+      "source": "Wendy's app (no store selected)",
+      "sources": [
+        {
+          "label": "Wendy's app (account check; no local store selected)",
+          "url": null
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": "2027-01-16",
+      "endDateStatus": "verified",
+      "endDateShort": "Expires Jan 16, 2027 · Cutoff unverified",
+      "endDateNote": "Expires Jan 16, 2027; exact cutoff unverified",
+      "accountLocationDependence": "Observed account offer (no Fredericksburg or King George store selected/priced in app); eligibility varies by account & store",
+      "bannerRestrictionShort": "Store unselected · No delivery · Excl. $7.99 combo & Key Tags",
+      "dependenceLevel": "account-location",
+      "stackingNote": "One offer per customer/visit; cannot combine with another offer or a combo/meal deal (verified in app terms).",
+      "restrictions": [
+        "Requires a qualifying purchase; excludes $7.99 Dave's Single combo and Frosty Key Tags.",
+        "One offer per customer per visit; not valid with another offer or a combo/meal deal.",
+        "Not valid for delivery.",
+        "Listed through Jan 16, 2027; exact cutoff time unverified; local store price/participation unverified."
+      ]
+    },
+    {
+      "id": "wendys-bogo-1-dollar",
+      "area": "unselected",
+      "areaLabel": "Store Unselected",
+      "chain": "Wendy's",
+      "chainColor": "#C92A3E",
+      "category": "combo",
+      "categoryLabel": "App Offer",
+      "foodTypes": ["burger", "chicken"],
+      "featuredBanner": true,
+      "badgeText": "BOGO $1",
+      "shortTitle": "Dave's Single / Chicken / 10-pc",
+      "title": "Buy 1 Eligible Dave's Single, Chicken Sandwich, or 10-pc Nuggets, Get 1 for $1",
+      "comboItems": [
+        { "icon": "burger", "label": "Dave's Single" },
+        { "icon": "chicken-sandwich", "label": "Chicken" },
+        { "icon": "nuggets", "label": "10-pc Nuggets" }
+      ],
+      "dayparts": { "B": false, "L": null, "D": null, "N": null },
+      "daypartLabel": "Excludes breakfast",
+      "scopeType": "account",
+      "noDelivery": true,
+      "decisionChips": ["No combo", "No breakfast"],
+      "summary": "Buy an eligible Dave's Single, chicken sandwich, or 10-piece nuggets and get a second eligible item for $1 through Jan 11, 2027 (not breakfast or delivery; cannot combine).",
+      "lunchStatus": "eligible",
+      "lunchNote": "Not breakfast (lunch/later; check store hours)",
+      "source": "Wendy's app (no store selected)",
+      "sources": [
+        {
+          "label": "Wendy's app (account check; no local store selected)",
+          "url": null
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": "2027-01-11",
+      "endDateStatus": "verified",
+      "endDateShort": "Expires Jan 11, 2027 · Cutoff unverified",
+      "endDateNote": "Expires Jan 11, 2027; exact cutoff unverified",
+      "accountLocationDependence": "Observed account offer (no Fredericksburg or King George store selected/priced in app); eligibility varies",
+      "bannerRestrictionShort": "Store unselected · No breakfast/delivery · Cannot combine",
+      "dependenceLevel": "account-location",
+      "stackingNote": "Cannot combine with another offer, meal deal, or combo (verified in app terms).",
+      "restrictions": [
+        "Buy an eligible Dave's Single, chicken sandwich, or 10-piece nuggets; get an eligible item for $1.",
+        "Not valid during breakfast or for delivery.",
+        "Cannot combine with another offer, meal deal, or combo.",
+        "Listed through Jan 11, 2027; exact cutoff time and local base menu prices unverified."
+      ]
+    },
+    {
+      "id": "bww-blazin-free-dessert",
+      "area": "fredericksburg",
+      "areaLabel": "Fredericksburg",
+      "chain": "Buffalo Wild Wings",
+      "chainColor": "#D4A017",
+      "category": "loyalty",
+      "categoryLabel": "Blazin' Reward Perk",
+      "foodTypes": [],
+      "featuredBanner": true,
+      "badgeText": "Free Dessert",
+      "shortTitle": "Blazin' Free Dessert ($15+)",
+      "title": "Blazin'-Status Free Dessert with $15 Pre-Tax Minimum",
+      "comboItems": [
+        { "icon": "cake", "label": "Free Dessert" },
+        { "icon": "bag", "label": "$15+ Pre-Tax" }
+      ],
+      "dayparts": { "B": null, "L": null, "D": null, "N": null },
+      "daypartLabel": "Store hours vary",
+      "scopeType": "account",
+      "noDelivery": false,
+      "decisionChips": ["Blazin Member", "$15+ min", "No stack verified"],
+      "summary": "Blazin Member free dessert with $15 pre-tax minimum through Dec 27, 2026 at 1638 Carl D. Silver Pkwy, Fredericksburg (not combinable with other offers; stacking with Pick 6 or point rewards unverified; distance unverified).",
+      "lunchStatus": "eligible",
+      "lunchNote": "Check 1638 Carl D. Silver Pkwy store hours",
+      "source": "BWW app (1638 Carl D. Silver Pkwy, Fredericksburg)",
+      "sources": [
+        {
+          "label": "BWW app — 1638 Carl D. Silver Parkway, Fredericksburg, VA",
+          "url": null
+        },
+        {
+          "label": "BWW Nutrition Guide (11/10/2026–02/23/2027)",
+          "url": "https://assets.ctfassets.net/6dxmiqksdkqb/2aJ36QwuCuSjtPCDZwKLsu/c4215ff23ff51fb345689798b30fc698/BWW_Nutrition_Guide__11-10-2026_-_02-23-2027_.pdf"
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": "2026-12-27",
+      "endDateStatus": "verified",
+      "endDateShort": "Expires Dec 27, 2026 · Cutoff unverified",
+      "endDateNote": "Expires Dec 27, 2026; exact cutoff unverified",
+      "accountLocationDependence": "Blazin Member account (5,652 pts); pickup selected at 1638 Carl D. Silver Parkway, Fredericksburg, VA (distance unverified; none activated)",
+      "bannerRestrictionShort": "Fredericksburg · $15 pre-tax min · Stacking w/ Pick 6 unverified",
+      "dependenceLevel": "account-location",
+      "stackingNote": "Not combinable with other offers (verified in app terms); stacking with Pick 6 Meal for Two or point rewards is unverified.",
+      "restrictions": [
+        "Requires Blazin Member status and $15 pre-tax minimum purchase; not combinable with other offers.",
+        "Stacking with $19.99 Pick 6 Meal for Two or catalog point rewards is unverified; do not assume combinable.",
+        "Pickup selected at 1638 Carl D. Silver Parkway, Fredericksburg, VA (distance unverified; local pickup menu lists Triple Chocolate Chip Cookie Skillet at $8.49 / 860 Cal).",
+        "Listed through Dec 27, 2026; exact cutoff time unverified; no reward activated."
+      ]
+    },
+    {
+      "id": "bww-pick-6-meal-for-two",
+      "area": "fredericksburg",
+      "areaLabel": "Fredericksburg",
+      "chain": "Buffalo Wild Wings",
+      "chainColor": "#D4A017",
+      "category": "combo",
+      "categoryLabel": "Pickup Meal Bundle",
+      "foodTypes": ["burger"],
+      "featuredBanner": false,
+      "badgeText": "$19.99",
+      "shortTitle": "Pick 6 Meal for Two",
+      "title": "$19.99 Pick 6 Meal for Two (2 Entrees, 2 Sides, 2 Drinks)",
+      "comboItems": [
+        { "icon": "burger", "label": "2 Burgers (1,640)" },
+        { "icon": "fries", "label": "2 New Fries (740)" },
+        { "icon": "drink", "label": "2 Drinks (20 oz*)" }
+      ],
+      "dayparts": { "B": null, "L": null, "D": null, "N": null },
+      "daypartLabel": "Store hours vary",
+      "scopeType": "account",
+      "noDelivery": false,
+      "decisionChips": ["2,380 Cal + drinks", "Dist. unverified"],
+      "summary": "$19.99 Pick 6 Meal for Two at 1638 Carl D. Silver Pkwy, Fredericksburg: 2 entrees + 2 sides + 2 drinks. 2 All-American Cheeseburgers (820 ea) + 2 new Crispy Battered Fries (370 ea) = 2,380 Cal before drinks.",
+      "pickupOfferCalPerDollar": {
+        "calories": 2380,
+        "priceUsd": 19.99,
+        "shortSub": "before drinks · pretax · dist. unverified",
+        "formulaText": "2,380 Cal (before drinks) / $19.99 = ~119 Cal/$",
+        "basisNote": "1638 Carl D. Silver Parkway, Fredericksburg pickup check (Dec 21, 2026): 2× All-American Cheeseburgers (820 Cal ea) + 2× new Crispy Battered Fries (370 Cal ea) = 2,380 Cal before drinks (~119 Cal/$ pretax). Official BWW Nutrition Guide (11/10/2026–02/23/2027, p. 16) states fountain soda nutrition is based on 20 oz cups with standardized ice fill (100 Cal Pepsi/Dr Pepper/Mug/Starry/Lemonade; 110 Cal Mountain Dew/Sweet Tea; 0 Cal Diet/Zero/Unsweetened; Mug bottle 260 Cal). Exact pickup drink cup/ice fill varies; stacking with Blazin' free dessert or point rewards is unverified; excludes tax & travel (distance unverified)."
+      },
+      "lunchStatus": "eligible",
+      "lunchNote": "Check 1638 Carl D. Silver Pkwy store hours",
+      "source": "BWW app (1638 Carl D. Silver Pkwy) & BWW Nutrition Guide",
+      "sources": [
+        {
+          "label": "BWW app — 1638 Carl D. Silver Parkway, Fredericksburg, VA",
+          "url": null
+        },
+        {
+          "label": "BWW Nutrition Guide (11/10/2026–02/23/2027)",
+          "url": "https://assets.ctfassets.net/6dxmiqksdkqb/2aJ36QwuCuSjtPCDZwKLsu/c4215ff23ff51fb345689798b30fc698/BWW_Nutrition_Guide__11-10-2026_-_02-23-2027_.pdf"
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": null,
+      "endDateStatus": "unknown",
+      "endDateNote": "Expiry not verified",
+      "accountLocationDependence": "Pickup selected at 1638 Carl D. Silver Parkway, Fredericksburg, VA (distance unverified); price & participation vary",
+      "bannerRestrictionShort": "Fredericksburg · 2,380 Cal before drinks · Stacking unverified",
+      "dependenceLevel": "store-varies",
+      "stackingNote": "Stacking with Blazin'-status free dessert or point rewards is unverified; check terms.",
+      "restrictions": [
+        "Observed at 1638 Carl D. Silver Parkway, Fredericksburg, VA (distance unverified; no order placed).",
+        "2× All-American Cheeseburgers (820 Cal each) + 2× new Crispy Battered Fries (370 Cal each) = 2,380 Cal before drinks.",
+        "Drink calorie basis (official BWW Nutrition Guide, p. 16): fountain sodas are per 20 oz cup with standardized ice fill (100–110 Cal regular sodas, 0 Cal diet/unsweetened; bottled drinks higher); pickup cup/ice fill may vary.",
+        "Stacking with the Blazin' free dessert ($15+ min) or catalog rewards is unverified; excludes tax and travel."
+      ]
+    },
+    {
+      "id": "bk-bogo-ocs-king-george",
+      "area": "king-george",
+      "areaLabel": "King George",
+      "chain": "Burger King",
+      "chainColor": "#D62300",
+      "category": "combo",
+      "categoryLabel": "Royal Perks BOGO",
+      "foodTypes": ["chicken"],
+      "featuredBanner": true,
+      "badgeText": "BOGO $5.49",
+      "shortTitle": "2× Original Chicken Sandwich",
+      "title": "BOGO Original Chicken Sandwich (King George)",
+      "comboItems": [
+        { "icon": "chicken-sandwich", "label": "Orig. Chicken (680)" },
+        { "icon": "chicken-sandwich", "label": "2nd Free (680)" }
+      ],
+      "dayparts": { "B": false, "L": null, "D": null, "N": null },
+      "daypartLabel": "Excludes breakfast",
+      "scopeType": "account",
+      "noDelivery": true,
+      "decisionChips": ["Order ahead", "1×/order"],
+      "summary": "Buy one Original Chicken Sandwich, get one free via Royal Perks (5320 James Madison Pkwy, King George: $5.49 & 680 Cal each → 1,360 Cal for $5.49 pretax if valid there).",
+      "pickupOfferCalPerDollar": {
+        "calories": 1360,
+        "priceUsd": 5.49,
+        "shortSub": "King George · pretax · short of 3k",
+        "formulaText": "1,360 Cal / $5.49 = ~248 Cal/$",
+        "basisNote": "BK app pickup selected at 5320 James Madison Parkway, King George, VA (Dec 21, 2026): Original Chicken Sandwich $5.49 and 680 Cal × 2 = 1,360 Cal before tax if valid there. Short of 3,000 Cal target; limit one offer/account/transaction; NOT verified for Fredericksburg."
+      },
+      "lunchStatus": "eligible",
+      "lunchNote": "Not breakfast (check King George store hours)",
+      "source": "BK app (5320 James Madison Pkwy, King George) & BK Nutrition Explorer",
+      "sources": [
+        {
+          "label": "BK app — 5320 James Madison Pkwy, King George, VA",
+          "url": null
+        },
+        {
+          "label": "BK Nutrition Explorer",
+          "url": "https://www.bk.com/nutrition-explorer"
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": null,
+      "endDateStatus": "unknown",
+      "endDateNote": "Expiry not verified — no expiration date shown in app",
+      "accountLocationDependence": "King George pickup selected (5320 James Madison Parkway); participating stores; NOT verified for Fredericksburg",
+      "bannerRestrictionShort": "King George only · App/bk.com order ahead · No breakfast/delivery",
+      "dependenceLevel": "account-location",
+      "stackingNote": "Limit one offer per account per transaction (verified in app terms).",
+      "restrictions": [
+        "App or bk.com order ahead at participating stores; not valid for delivery or breakfast.",
+        "Limit one offer per account per transaction; tax extra.",
+        "Selected King George menu price: $5.49 (680 Cal each → 1,360 Cal pretax if valid there).",
+        "King George snapshot only — do not assume valid or same price in Fredericksburg."
+      ]
+    },
+    {
+      "id": "mcdonalds-mcchicken-meal-deal",
+      "area": "national",
+      "areaLabel": "National Ad",
+      "chain": "McDonald's",
+      "chainColor": "#B86B00",
+      "category": "combo",
+      "categoryLabel": "Advertised Meal Deal",
+      "foodTypes": ["chicken"],
+      "featuredBanner": true,
+      "badgeText": "$5",
+      "shortTitle": "McChicken Meal",
+      "title": "McChicken Meal Deal (Advertised $5)",
+      "comboItems": [
+        { "icon": "chicken-sandwich", "label": "McChicken" },
+        { "icon": "nuggets", "label": "4-pc Nuggets" },
+        { "icon": "fries", "label": "Sm. Fries" },
+        { "icon": "drink", "label": "Sm. Drink" }
+      ],
+      "dayparts": { "B": null, "L": true, "D": true, "N": true },
+      "scopeType": "national",
+      "noDelivery": false,
+      "decisionChips": ["990 Cal", "Adv. price"],
+      "summary": "McChicken, 4-piece McNuggets, small fries, and a small drink advertised at $5 for lunch, dinner, and late night. 990 Cal with small Coca-Cola (sauces add 30–110 Cal each).",
+      "illustrativeCalPerAdvDollar": {
+        "calories": 990,
+        "advertisedPriceUsd": 5,
+        "shortChip": "198 Cal / adv. $1 (illustrative)",
+        "formulaText": "990 Cal / advertised $5 = 198 Cal per advertised $1",
+        "basisNote": "Conditional illustration using stated McChicken, 4-piece McNuggets, small fries, and small Coca-Cola without sauces (sauces add 30–110 Cal each). Based on advertised price — NOT a verified local checkout total (545 Ferry Rd local Meal Deal price unverified); participation and prices vary, delivery may cost more. Checked Dec 21, 2026; expiry unverified."
+      },
+      "priceDisclaimer": "Advertised price only — not a verified local checkout total. Participation and prices vary; McDelivery may cost more; taxes, fees, add-ons, and drink substitutions change the result.",
+      "lunchStatus": "eligible",
+      "lunchNote": "Lunch, dinner & late night",
+      "source": "McDonald's official Deals & McChicken Meal Deal pages",
+      "sources": [
+        {
+          "label": "McDonald's Deals (advertised $5 & dayparts)",
+          "url": "https://www.mcdonalds.com/us/en-us/deals.html"
+        },
+        {
+          "label": "McChicken Meal Deal (990 Cal & limited-time note)",
+          "url": "https://www.mcdonalds.com/us/en-us/meal/mcchicken-meal-deal.html"
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": null,
+      "endDateStatus": "unknown",
+      "endDateNote": "Expiry not verified — marked limited time with no verified end date",
+      "accountLocationDependence": "Participating U.S. locations; price and participation vary (545 Ferry Rd local Meal Deal price unverified)",
+      "bannerRestrictionShort": "National ad · Local price varies · McDelivery higher",
+      "dependenceLevel": "store-varies",
+      "stackingNote": "Stacking unverified; check terms.",
+      "restrictions": [
+        "Advertised at $5 — local store price (including 545 Ferry Rd) is unverified and not guaranteed.",
+        "Advertised for lunch, dinner, and late night (breakfast availability not stated).",
+        "Includes McChicken, 4-piece McNuggets, small fries, and small drink.",
+        "990 Cal listed specifically with small Coca-Cola; dipping sauces add 30–110 Cal each.",
+        "Marked limited time with no verified end date; prices may be higher for McDelivery."
+      ]
+    },
+    {
+      "id": "mcdonalds-mcdouble-meal-deal",
+      "area": "national",
+      "areaLabel": "National Ad",
+      "chain": "McDonald's",
+      "chainColor": "#B86B00",
+      "category": "combo",
+      "categoryLabel": "Advertised Meal Deal",
+      "foodTypes": ["burger", "chicken"],
+      "featuredBanner": false,
+      "badgeText": "$6",
+      "shortTitle": "McDouble Meal",
+      "title": "McDouble Meal Deal (Advertised $6)",
+      "comboItems": [
+        { "icon": "burger", "label": "McDouble" },
+        { "icon": "nuggets", "label": "4-pc Nuggets" },
+        { "icon": "fries", "label": "Sm. Fries" },
+        { "icon": "drink", "label": "Sm. Drink" }
+      ],
+      "dayparts": { "B": null, "L": true, "D": true, "N": true },
+      "scopeType": "national",
+      "noDelivery": false,
+      "decisionChips": ["990 Cal", "Adv. price"],
+      "summary": "McDouble, 4-piece McNuggets, small fries, and a small drink advertised at $6 for lunch, dinner, and late night. 990 Cal with small Coca-Cola (sauces add 30–110 Cal each).",
+      "illustrativeCalPerAdvDollar": {
+        "calories": 990,
+        "advertisedPriceUsd": 6,
+        "shortChip": "165 Cal / adv. $1 (illustrative)",
+        "formulaText": "990 Cal / advertised $6 = 165 Cal per advertised $1",
+        "basisNote": "Conditional illustration using stated McDouble, 4-piece McNuggets, small fries, and small Coca-Cola without sauces (sauces add 30–110 Cal each). Based on advertised price — NOT a verified local checkout total (545 Ferry Rd local price unverified); participation and prices vary. Checked Dec 21, 2026; expiry unverified."
+      },
+      "priceDisclaimer": "Advertised price only — not a verified local checkout total. Participation and prices vary; McDelivery may cost more; taxes, fees, add-ons, and drink substitutions change the result.",
+      "lunchStatus": "eligible",
+      "lunchNote": "Lunch, dinner & late night",
+      "source": "McDonald's official Deals & McDouble Meal Deal pages",
+      "sources": [
+        {
+          "label": "McDonald's Deals (advertised $6 & dayparts)",
+          "url": "https://www.mcdonalds.com/us/en-us/deals.html"
+        },
+        {
+          "label": "McDouble Meal Deal (990 Cal & bundle contents)",
+          "url": "https://www.mcdonalds.com/us/en-us/meal/mcdouble-meal-deal.html"
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": null,
+      "endDateStatus": "unknown",
+      "endDateNote": "Expiry not verified",
+      "accountLocationDependence": "Participating U.S. locations; price and participation vary (545 Ferry Rd local Meal Deal price unverified)",
+      "bannerRestrictionShort": "National ad · Local price varies · McDelivery higher",
+      "dependenceLevel": "store-varies",
+      "stackingNote": "Stacking unverified; check terms.",
+      "restrictions": [
+        "Advertised at $6 — local store price is unverified and not guaranteed.",
+        "Advertised for lunch, dinner, and late night (breakfast availability not stated).",
+        "Includes McDouble, 4-piece McNuggets, small fries, and small drink.",
+        "990 Cal listed specifically with small Coca-Cola; dipping sauces add 30–110 Cal each.",
+        "Expiry date unverified; prices may be higher for McDelivery."
+      ]
+    },
+    {
+      "id": "mcdonalds-free-med-fries",
+      "area": "fredericksburg",
+      "areaLabel": "Fredericksburg",
+      "chain": "McDonald's",
+      "chainColor": "#B86B00",
+      "category": "deal",
+      "categoryLabel": "App Deal",
+      "foodTypes": [],
+      "featuredBanner": false,
+      "badgeText": "Free Fries",
+      "shortTitle": "Medium Fries ($1+ Min)",
+      "title": "Free Medium Fries with $1 Minimum Purchase",
+      "comboItems": [
+        { "icon": "fries", "label": "Med. Fries (320)" },
+        { "icon": "bag", "label": "$1+ Purchase" }
+      ],
+      "dayparts": { "B": false, "L": true, "D": null, "N": null },
+      "daypartLabel": "Excludes breakfast",
+      "scopeType": "account",
+      "noDelivery": false,
+      "decisionChips": ["$1 min", "1×/week", "No combo"],
+      "summary": "Free medium fries (320 Cal) with $1 minimum purchase once weekly (545 Ferry Rd, Fredericksburg). One per person/visit, not breakfast, cannot combine with other offers or combo meals.",
+      "lunchStatus": "eligible",
+      "lunchNote": "Not breakfast (lunch & later; check store hours)",
+      "source": "McDonald's app (545 Ferry Rd, Fredericksburg)",
+      "sources": [
+        {
+          "label": "McDonald's app — 545 Ferry Rd, Fredericksburg",
+          "url": null
+        },
+        {
+          "label": "Medium Fries nutrition (320 Cal)",
+          "url": "https://www.mcdonalds.com/us/en-us/product/medium-french-fries.html"
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": null,
+      "endDateStatus": "relative",
+      "relativeExpiryDays": 6,
+      "endDateNote": "Expiry not verified — shown as expires in 6 days when checked Dec 21, 2026 (exact cutoff unverified)",
+      "accountLocationDependence": "Account & location dependent (selected pickup: 545 Ferry Rd, Fredericksburg, VA 22405)",
+      "bannerRestrictionShort": "Fredericksburg 545 Ferry Rd · $1 min · 1×/week · No combine",
+      "dependenceLevel": "account-location",
+      "stackingNote": "One per person/visit; may not combine with other offers, discounts, coupons, or combo meals (verified in app terms).",
+      "restrictions": [
+        "Requires a $1 minimum purchase; limit once weekly and one per person/visit.",
+        "Not valid during breakfast hours.",
+        "May not combine with other offers, discounts, coupons, or combo meals.",
+        "Observed at 545 Ferry Rd, Fredericksburg; expires in 6 days from Dec 21 (exact cutoff unverified)."
+      ]
+    },
+    {
+      "id": "mcdonalds-2-breakfast-sandwich",
+      "area": "fredericksburg",
+      "areaLabel": "Fredericksburg",
+      "chain": "McDonald's",
+      "chainColor": "#B86B00",
+      "category": "deal",
+      "categoryLabel": "App Deal · Breakfast",
+      "foodTypes": [],
+      "featuredBanner": false,
+      "badgeText": "$2",
+      "shortTitle": "Breakfast Sandwich",
+      "title": "$2 Eligible Breakfast Sandwich",
+      "comboItems": [
+        { "icon": "sunrise", "label": "Breakfast" },
+        { "icon": "burger", "label": "Eligible Sandwich" }
+      ],
+      "dayparts": { "B": true, "L": false, "D": null, "N": null },
+      "daypartLabel": "Breakfast · no lunch",
+      "scopeType": "account",
+      "noDelivery": false,
+      "decisionChips": ["1×/week"],
+      "summary": "Eligible breakfast sandwich for $2 once weekly at 545 Ferry Rd, Fredericksburg (expires in 6 days from Dec 21; unavailable at lunch).",
+      "lunchStatus": "excluded",
+      "lunchNote": "Unavailable at lunch (breakfast only)",
+      "source": "McDonald's app (545 Ferry Rd, Fredericksburg)",
+      "sources": [
+        {
+          "label": "McDonald's app — 545 Ferry Rd, Fredericksburg",
+          "url": null
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": null,
+      "endDateStatus": "relative",
+      "relativeExpiryDays": 6,
+      "endDateNote": "Expiry not verified — shown as expires in 6 days when checked Dec 21, 2026 (exact cutoff unverified)",
+      "accountLocationDependence": "Account & location dependent (selected pickup: 545 Ferry Rd, Fredericksburg, VA 22405)",
+      "bannerRestrictionShort": "Fredericksburg 545 Ferry Rd · Breakfast only · 1×/week",
+      "dependenceLevel": "account-location",
+      "stackingNote": "Limit one offer per person/visit; check app terms.",
+      "restrictions": [
+        "Unavailable during lunch hours (breakfast only).",
+        "Limit once per week; eligible breakfast sandwiches only.",
+        "Observed at 545 Ferry Rd, Fredericksburg; expires in 6 days from Dec 21 (exact cutoff unverified)."
+      ]
+    },
+    {
+      "id": "dominos-mix-and-match",
+      "area": "fredericksburg",
+      "areaLabel": "Fredericksburg",
+      "chain": "Domino's",
+      "chainColor": "#17569B",
+      "category": "combo",
+      "categoryLabel": "Cart-Verified Carryout",
+      "foodTypes": ["pizza"],
+      "featuredBanner": false,
+      "badgeText": "$6.99 ea",
+      "shortTitle": "Mix & Match (2 Med. Pizzas)",
+      "title": "Mix & Match — 2 Med. 12\" Hand-Tossed Extra Sausage & Extra Garlic Parm ($13.98 / $15.56 w/ Tax)",
+      "comboItems": [
+        { "icon": "pizza", "label": "Extra Sausage + Garlic Parm (2,640)" },
+        { "icon": "pizza", "label": "2nd Identical Pizza (2,640)" }
+      ],
+      "dayparts": { "B": null, "L": null, "D": null, "N": null },
+      "daypartLabel": "Store hours vary",
+      "scopeType": "national",
+      "noDelivery": false,
+      "decisionChips": ["$15.56 w/ tax", "5,280 Cal", "Dist. unverified"],
+      "summary": "Carryout cart verified at 91 Washington Square Plaza Ste 105, Fredericksburg: 2 med. 12\" hand-tossed pizzas each with extra Italian sausage & extra garlic Parmesan sauce (no tomato sauce) = $6.99 ea, 330 Cal per 1/8 pizza, 5,280 Cal total, $13.98 subtotal + $1.58 tax = $15.56 carryout total before travel. Highest found in these tests, not proof of an exhaustive maximum.",
+      "pickupOfferCalPerDollar": {
+        "calories": 5280,
+        "priceUsd": 13.98,
+        "shortSub": "carryout · $15.56 w/ tax · dist. unverified",
+        "formulaText": "5,280 Cal / $13.98 = ~378 Cal/$ pretax (~339 w/ $1.58 tax)",
+        "basisNote": "Domino's carryout cart verified at 91 Washington Square Plaza Ste 105, Fredericksburg (Dec 21, 2026): 2× med. 12\" hand-tossed pizzas each with extra Italian sausage & extra garlic Parmesan sauce (no tomato sauce) at $6.99 ea = 330 Cal per 1/8 pizza × 16 slices = 5,280 Cal total ($13.98 subtotal + $1.58 tax = $15.56 total before travel; ≥3,000 Cal minimum met with no upper cap). Other tested builds: sausage + beef w/ extra garlic Parm = 320 Cal/slice ($6.99); sausage + bacon = 320 Cal/slice ($7.99). Highest found in these tests, NOT proof of an exhaustive maximum; Domino's Aug 2026 Nutrition Guide (p. 7) lists medium hand-tossed topping values and notes additional toppings change them. No reward available/used; cart prepared, no order placed; travel distance unverified."
+      },
+      "lunchStatus": "eligible",
+      "lunchNote": "Store hours vary (91 Washington Sq Plaza)",
+      "source": "Domino's cart (91 Washington Sq Plaza) & Aug 2026 Nutrition Guide p. 7",
+      "sources": [
+        {
+          "label": "Domino's carryout cart — 91 Washington Square Plaza Ste 105, Fredericksburg",
+          "url": null
+        },
+        {
+          "label": "Domino's August 2026 Nutrition Guide (p. 7)",
+          "url": null
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": null,
+      "endDateStatus": "unknown",
+      "endDateNote": "Expiry not verified",
+      "accountLocationDependence": "Selected store: 91 Washington Square Plaza Ste 105, Fredericksburg, VA 22405 (carryout cart prepared, no order placed; travel distance unverified); prices & extras vary by store",
+      "bannerRestrictionShort": "Fredericksburg · $13.98 + $1.58 tax ($15.56) · 5,280 Cal",
+      "dependenceLevel": "store-varies",
+      "stackingNote": "No reward available or used in verified cart; stacking unverified, check terms.",
+      "restrictions": [
+        "Carryout cart verified at 91 Washington Square Plaza Ste 105, Fredericksburg ($6.99 × 2 = $13.98 subtotal + $1.58 tax = $15.56 total, before travel; travel distance unverified).",
+        "Verified build: 2× med. 12\" hand-tossed pizzas, each with extra Italian sausage & extra garlic Parmesan sauce (no tomato sauce) = 330 Cal per 1/8 pizza × 16 = 5,280 Cal total (meets ≥3,000 Cal minimum; no upper cap).",
+        "Comparison builds tested: sausage + beef w/ extra garlic Parmesan = 320 Cal/slice at $6.99; sausage + bacon = 320 Cal/slice at $7.99. Highest found in these tests, not proof of an exhaustive maximum.",
+        "Domino's August 2026 Nutrition Guide (p. 7) lists medium hand-tossed topping values and notes additional toppings change them.",
+        "No reward is available or used (10 pts on account; unearned $3 challenge needs $29.44 more spend by Jan 3). Cart is prepared; no order placed."
+      ]
+    },
+    {
+      "id": "dominos-50-pct-specialty",
+      "area": "fredericksburg",
+      "areaLabel": "Fredericksburg",
+      "chain": "Domino's",
+      "chainColor": "#17569B",
+      "category": "deal",
+      "categoryLabel": "Store Perk",
+      "foodTypes": ["pizza"],
+      "featuredBanner": false,
+      "badgeText": "50% Off",
+      "shortTitle": "Specialty Pizza Perk",
+      "title": "50% Off Specialty Pizza Perk",
+      "comboItems": [
+        { "icon": "pizza", "label": "Specialty Pizza" },
+        { "icon": "ticket", "label": "50% Off" }
+      ],
+      "dayparts": { "B": null, "L": null, "D": null, "N": null },
+      "daypartLabel": "Store hours vary",
+      "scopeType": "account",
+      "noDelivery": false,
+      "decisionChips": ["Base price varies"],
+      "summary": "50% specialty pizza perk shown at 91 Washington Square Plaza Ste 105, Fredericksburg (local menu base prices and exact specialty calories unverified).",
+      "lunchStatus": "eligible",
+      "lunchNote": "Store hours vary (91 Washington Sq Plaza)",
+      "source": "Domino's app (91 Washington Square Plaza Ste 105, Fredericksburg)",
+      "sources": [
+        {
+          "label": "Domino's app — 91 Washington Square Plaza Ste 105, Fredericksburg",
+          "url": null
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": null,
+      "endDateStatus": "unknown",
+      "endDateNote": "Expiry not verified",
+      "accountLocationDependence": "Selected store: 91 Washington Square Plaza Ste 105, Fredericksburg, VA 22405; local base prices unverified",
+      "bannerRestrictionShort": "Fredericksburg · Local specialty base prices unverified",
+      "dependenceLevel": "store-varies",
+      "stackingNote": "Stacking unverified; check terms.",
+      "restrictions": [
+        "Observed at 91 Washington Square Plaza Ste 105, Fredericksburg, VA 22405.",
+        "Base specialty pizza prices, eligible sizes, and exact calories were not verified in this snapshot.",
+        "Excludes tax, extra toppings, and delivery fees."
+      ]
+    },
+    {
+      "id": "wendys-199-10pc-nuggets",
+      "area": "unselected",
+      "areaLabel": "Store Unselected",
+      "chain": "Wendy's",
+      "chainColor": "#C92A3E",
+      "category": "deal",
+      "categoryLabel": "App Offer",
+      "foodTypes": ["chicken"],
+      "featuredBanner": false,
+      "badgeText": "$1.99",
+      "shortTitle": "10-pc Nuggets",
+      "title": "$1.99 10-Piece Nuggets with Qualifying Purchase",
+      "comboItems": [
+        { "icon": "nuggets", "label": "10-pc Nuggets" },
+        { "icon": "bag", "label": "+ Qualifying Buy" }
+      ],
+      "dayparts": { "B": null, "L": null, "D": null, "N": null },
+      "daypartLabel": "Store hours vary",
+      "scopeType": "account",
+      "noDelivery": true,
+      "decisionChips": ["+ Purchase"],
+      "summary": "$1.99 10-piece nuggets with qualifying purchase through Jan 11, 2027 (not for delivery; store unselected).",
+      "lunchStatus": "eligible",
+      "lunchNote": "Check store hours (no store selected)",
+      "source": "Wendy's app (no store selected)",
+      "sources": [
+        {
+          "label": "Wendy's app (account check; no local store selected)",
+          "url": null
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": "2027-01-11",
+      "endDateStatus": "verified",
+      "endDateShort": "Expires Jan 11, 2027 · Cutoff unverified",
+      "endDateNote": "Expires Jan 11, 2027; exact cutoff unverified",
+      "accountLocationDependence": "Observed account offer (no store selected); eligibility varies by account & store",
+      "bannerRestrictionShort": "Store unselected · No delivery · + Qualifying purchase",
+      "dependenceLevel": "account-location",
+      "stackingNote": "Stacking unverified; check terms (Wendy's offers generally cannot combine).",
+      "restrictions": [
+        "Requires a qualifying purchase; not valid for delivery.",
+        "Listed through Jan 11, 2027; exact cutoff time and local store participation unverified."
+      ]
+    },
+    {
+      "id": "wendys-3-off-20",
+      "area": "unselected",
+      "areaLabel": "Store Unselected",
+      "chain": "Wendy's",
+      "chainColor": "#C92A3E",
+      "category": "combo",
+      "categoryLabel": "App Offer",
+      "foodTypes": [],
+      "featuredBanner": false,
+      "badgeText": "$3 Off",
+      "shortTitle": "$20+ Order",
+      "title": "$3 Off a Qualifying $20+ Purchase",
+      "comboItems": [
+        { "icon": "ticket", "label": "$3 Off" },
+        { "icon": "bag", "label": "$20+ Order" }
+      ],
+      "dayparts": { "B": null, "L": null, "D": null, "N": null },
+      "daypartLabel": "Hours vary",
+      "scopeType": "account",
+      "noDelivery": true,
+      "decisionChips": ["$20 min"],
+      "summary": "Save $3 on a qualifying purchase of $20 or more before tax and fees through Jan 11, 2027 (not for delivery; store unselected).",
+      "lunchStatus": "eligible",
+      "lunchNote": "Check store hours ($20+ min)",
+      "source": "Wendy's app (no store selected)",
+      "sources": [
+        {
+          "label": "Wendy's app (account check; no local store selected)",
+          "url": null
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": "2027-01-11",
+      "endDateStatus": "verified",
+      "endDateShort": "Expires Jan 11, 2027 · Cutoff unverified",
+      "endDateNote": "Expires Jan 11, 2027; exact cutoff unverified",
+      "accountLocationDependence": "Observed account offer (no store selected); eligibility varies by account & store",
+      "bannerRestrictionShort": "Store unselected · $20+ min · No delivery",
+      "dependenceLevel": "account-location",
+      "stackingNote": "Stacking unverified; check terms.",
+      "restrictions": [
+        "Minimum $20 qualifying purchase before tax and fees.",
+        "Not valid for delivery; exclusions apply.",
+        "Listed through Jan 11, 2027; exact cutoff time unverified."
+      ]
+    },
+    {
+      "id": "wendys-2-off-premium-combo",
+      "area": "unselected",
+      "areaLabel": "Store Unselected",
+      "chain": "Wendy's",
+      "chainColor": "#C92A3E",
+      "category": "combo",
+      "categoryLabel": "App Offer",
+      "foodTypes": [],
+      "featuredBanner": false,
+      "badgeText": "$2 Off",
+      "shortTitle": "Premium Combo",
+      "title": "$2 Off a Premium Combo",
+      "comboItems": [
+        { "icon": "ticket", "label": "$2 Off" },
+        { "icon": "bag", "label": "Premium Combo" }
+      ],
+      "dayparts": { "B": null, "L": null, "D": null, "N": null },
+      "daypartLabel": "Store hours vary",
+      "scopeType": "account",
+      "noDelivery": true,
+      "decisionChips": ["Premium combo"],
+      "summary": "$2 off a premium combo through Jan 11, 2027 (not for delivery; local combo base price unverified; store unselected).",
+      "lunchStatus": "eligible",
+      "lunchNote": "Check store hours (no store selected)",
+      "source": "Wendy's app (no store selected)",
+      "sources": [
+        {
+          "label": "Wendy's app (account check; no local store selected)",
+          "url": null
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": "2027-01-11",
+      "endDateStatus": "verified",
+      "endDateShort": "Expires Jan 11, 2027 · Cutoff unverified",
+      "endDateNote": "Expires Jan 11, 2027; exact cutoff unverified",
+      "accountLocationDependence": "Observed account offer (no store selected); local premium combo prices unverified",
+      "bannerRestrictionShort": "Store unselected · No delivery · Local price unverified",
+      "dependenceLevel": "account-location",
+      "stackingNote": "Stacking unverified; check terms.",
+      "restrictions": [
+        "Valid on eligible premium combo; not valid for delivery.",
+        "Listed through Jan 11, 2027; exact cutoff time and local combo prices unverified."
+      ]
+    },
+    {
+      "id": "bk-welcome-free-sandwich",
+      "area": "king-george",
+      "areaLabel": "King George",
+      "chain": "Burger King",
+      "chainColor": "#D62300",
+      "category": "deal",
+      "categoryLabel": "Welcome Offer (Pick 1)",
+      "foodTypes": ["burger", "chicken"],
+      "featuredBanner": false,
+      "badgeText": "Free w/ $3",
+      "shortTitle": "Orig. Chicken OR Whopper Jr",
+      "title": "Welcome Offer (Choose 1): Free Original Chicken Sandwich OR Whopper Jr w/ $3 Min",
+      "comboItems": [
+        { "icon": "chicken-sandwich", "label": "Orig. Chicken" },
+        { "icon": "burger", "label": "OR Whopper Jr" },
+        { "icon": "bag", "label": "$3+ Min" }
+      ],
+      "dayparts": { "B": null, "L": null, "D": null, "N": null },
+      "daypartLabel": "Check store hours",
+      "scopeType": "account",
+      "noDelivery": true,
+      "decisionChips": ["Choose 1", "Not activated"],
+      "summary": "Royal Perks welcome offer at 5320 James Madison Pkwy, King George: choose ONLY ONE — free Original Chicken Sandwich (680 Cal) or free Whopper Jr with $3 minimum (neither activated).",
+      "lunchStatus": "eligible",
+      "lunchNote": "Check King George store hours",
+      "source": "BK app — Royal Perks (5320 James Madison Pkwy, King George)",
+      "sources": [
+        {
+          "label": "BK app — 5320 James Madison Pkwy, King George, VA",
+          "url": null
+        },
+        {
+          "label": "BK Nutrition Explorer",
+          "url": "https://www.bk.com/nutrition-explorer"
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": null,
+      "endDateStatus": "unknown",
+      "endDateNote": "Expiry not verified — no expiration date shown",
+      "accountLocationDependence": "King George pickup selected (5320 James Madison Parkway); 0 crowns; neither welcome offer activated; NOT verified for Fredericksburg",
+      "bannerRestrictionShort": "King George only · Choose 1 · $3 min · Not activated",
+      "dependenceLevel": "account-location",
+      "stackingNote": "Choose only one welcome offer; check app terms.",
+      "restrictions": [
+        "Choose only one: free Original Chicken Sandwich or free Whopper Jr with $3 minimum (neither activated).",
+        "King George pickup snapshot (5320 James Madison Parkway) — not verified for Fredericksburg.",
+        "Price, participation, and full welcome offer exclusions vary; tax extra."
+      ]
+    },
+    {
+      "id": "bk-whopper-meal-899",
+      "area": "king-george",
+      "areaLabel": "King George",
+      "chain": "Burger King",
+      "chainColor": "#D62300",
+      "category": "combo",
+      "categoryLabel": "Royal Perks Meal",
+      "foodTypes": ["burger"],
+      "featuredBanner": false,
+      "badgeText": "$8.99",
+      "shortTitle": "Whopper Meal",
+      "title": "$8.99 Whopper Meal (King George)",
+      "comboItems": [
+        { "icon": "burger", "label": "Whopper" },
+        { "icon": "fries", "label": "Sm. Fries" },
+        { "icon": "drink", "label": "Sm. Drink" }
+      ],
+      "dayparts": { "B": null, "L": null, "D": null, "N": null },
+      "daypartLabel": "No breakfast, except select locations",
+      "scopeType": "account",
+      "noDelivery": true,
+      "decisionChips": ["Activate", "1×/day"],
+      "summary": "Whopper, small fries, and a small soft drink for $8.99 via Royal Perks (5320 James Madison Parkway, King George). Approx. 1,190 Cal (~132 Cal/$ pretax) with small Coca-Cola example.",
+      "pickupOfferCalPerDollar": {
+        "calories": 1190,
+        "priceUsd": 8.99,
+        "shortSub": "King George · small Coke ex. · pretax",
+        "formulaText": "1,190 Cal / $8.99 = ~132 Cal/$",
+        "basisNote": "BK Nutrition Explorer: Whopper (710 Cal) + small fries (300 Cal) + small Coca-Cola example (180 Cal) = 1,190 Cal. Approximate and pretax; drink choice changes calories. King George pickup (5320 James Madison Pkwy, Dec 21, 2026); NOT verified for Fredericksburg."
+      },
+      "lunchStatus": "eligible",
+      "lunchNote": "Unavailable during breakfast except at select locations",
+      "source": "BK app (5320 James Madison Pkwy, King George) & BK Nutrition Explorer",
+      "sources": [
+        {
+          "label": "BK app — 5320 James Madison Pkwy, King George, VA",
+          "url": null
+        },
+        {
+          "label": "BK Nutrition Explorer",
+          "url": "https://www.bk.com/nutrition-explorer"
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": null,
+      "endDateStatus": "unknown",
+      "endDateNote": "Expiry not verified — no expiration date shown in app",
+      "accountLocationDependence": "King George pickup selected (5320 James Madison Parkway); price & participation vary; NOT verified for Fredericksburg",
+      "bannerRestrictionShort": "King George only · Royal Perks · Activate · 1×/day · No delivery",
+      "dependenceLevel": "account-location",
+      "stackingNote": "Stacking unverified; check terms (one offer per account per day).",
+      "restrictions": [
+        "Includes Whopper, small fries, and small soft drink; no substitutions.",
+        "Requires Royal Perks account and activation before ordering.",
+        "Valid for app/bk.com order-ahead or dine-in with My Code where available.",
+        "Unavailable during breakfast except at select locations.",
+        "Limit one offer per account per day; not valid on delivery, or in AK, HI, or U.S. territories.",
+        "King George snapshot only — do not treat as a Fredericksburg deal."
+      ]
+    },
+    {
+      "id": "bk-ocs-meal-799",
+      "area": "king-george",
+      "areaLabel": "King George",
+      "chain": "Burger King",
+      "chainColor": "#D62300",
+      "category": "combo",
+      "categoryLabel": "Royal Perks Meal",
+      "foodTypes": ["chicken"],
+      "featuredBanner": false,
+      "badgeText": "$7.99",
+      "shortTitle": "Original Chicken Meal",
+      "title": "$7.99 Original Chicken Sandwich Meal (King George)",
+      "comboItems": [
+        { "icon": "chicken-sandwich", "label": "Orig. Chicken" },
+        { "icon": "fries", "label": "Sm. Fries" },
+        { "icon": "drink", "label": "Sm. Drink" }
+      ],
+      "dayparts": { "B": null, "L": null, "D": null, "N": null },
+      "daypartLabel": "No breakfast, except select locations",
+      "scopeType": "account",
+      "noDelivery": true,
+      "decisionChips": ["Activate", "1×/day"],
+      "summary": "Original Chicken Sandwich, small fries, and a small soft drink for $7.99 via Royal Perks (5320 James Madison Parkway, King George). Approx. 1,160 Cal (~145 Cal/$ pretax) with small Coca-Cola example.",
+      "pickupOfferCalPerDollar": {
+        "calories": 1160,
+        "priceUsd": 7.99,
+        "shortSub": "King George · small Coke ex. · pretax",
+        "formulaText": "1,160 Cal / $7.99 = ~145 Cal/$",
+        "basisNote": "BK Nutrition Explorer: Original Chicken Sandwich (680 Cal) + small fries (300 Cal) + small Coca-Cola example (180 Cal) = 1,160 Cal. Approximate and pretax; drink choice changes calories. King George pickup (5320 James Madison Pkwy, Dec 21, 2026); NOT verified for Fredericksburg."
+      },
+      "lunchStatus": "eligible",
+      "lunchNote": "Unavailable during breakfast except at select locations",
+      "source": "BK app (5320 James Madison Pkwy, King George) & BK Nutrition Explorer",
+      "sources": [
+        {
+          "label": "BK app — 5320 James Madison Pkwy, King George, VA",
+          "url": null
+        },
+        {
+          "label": "BK Nutrition Explorer",
+          "url": "https://www.bk.com/nutrition-explorer"
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": null,
+      "endDateStatus": "unknown",
+      "endDateNote": "Expiry not verified — no expiration date shown in app",
+      "accountLocationDependence": "King George pickup selected (5320 James Madison Parkway); price & participation vary; NOT verified for Fredericksburg",
+      "bannerRestrictionShort": "King George only · Royal Perks · Activate · 1×/day · No delivery",
+      "dependenceLevel": "account-location",
+      "stackingNote": "Stacking unverified; check terms (one offer per account per day).",
+      "restrictions": [
+        "Includes Original Chicken Sandwich, small fries, and small soft drink; no substitutions.",
+        "Requires Royal Perks account and activation before ordering.",
+        "Valid for app/bk.com order-ahead or dine-in with My Code where available.",
+        "Unavailable during breakfast except at select locations.",
+        "Limit one offer per account per day; not valid on delivery, or in AK, HI, or U.S. territories.",
+        "King George snapshot only — do not treat as a Fredericksburg deal."
+      ]
+    },
+    {
+      "id": "bk-free-fries-5min",
+      "area": "king-george",
+      "areaLabel": "King George",
+      "chain": "Burger King",
+      "chainColor": "#D62300",
+      "category": "deal",
+      "categoryLabel": "Royal Perks Offer",
+      "foodTypes": [],
+      "featuredBanner": false,
+      "badgeText": "Free Fries",
+      "shortTitle": "Any-Size Fries ($5 Min)",
+      "title": "Free Any-Size Fries with $5 Minimum (King George)",
+      "comboItems": [
+        { "icon": "fries", "label": "Any-Size Fries" },
+        { "icon": "bag", "label": "$5+ Min" }
+      ],
+      "dayparts": { "B": null, "L": null, "D": null, "N": null },
+      "daypartLabel": "Check store hours",
+      "scopeType": "account",
+      "noDelivery": true,
+      "decisionChips": ["$5 min", "King George"],
+      "summary": "Free any-size fries with $5 minimum observed at 5320 James Madison Pkwy, King George (Dec 21, 2026).",
+      "lunchStatus": "eligible",
+      "lunchNote": "Check King George store hours",
+      "source": "BK app (5320 James Madison Pkwy, King George)",
+      "sources": [
+        {
+          "label": "BK app — 5320 James Madison Pkwy, King George, VA",
+          "url": null
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": null,
+      "endDateStatus": "unknown",
+      "endDateNote": "Expiry not verified",
+      "accountLocationDependence": "King George pickup selected (5320 James Madison Parkway); NOT verified for Fredericksburg",
+      "bannerRestrictionShort": "King George only · $5 min · Royal Perks",
+      "dependenceLevel": "account-location",
+      "stackingNote": "Stacking unverified; check terms.",
+      "restrictions": [
+        "Requires $5 minimum purchase via Royal Perks.",
+        "King George pickup snapshot only — not verified for Fredericksburg; tax extra."
+      ]
+    },
+    {
+      "id": "bk-5-sweet-salty-snack",
+      "area": "king-george",
+      "areaLabel": "King George",
+      "chain": "Burger King",
+      "chainColor": "#D62300",
+      "category": "deal",
+      "categoryLabel": "Royal Perks Offer",
+      "foodTypes": [],
+      "featuredBanner": false,
+      "badgeText": "$5",
+      "shortTitle": "Sweet-and-Salty Snack",
+      "title": "$5 Sweet-and-Salty Snack (King George)",
+      "comboItems": [
+        { "icon": "fries", "label": "Salty Item" },
+        { "icon": "cake", "label": "Sweet Item" }
+      ],
+      "dayparts": { "B": null, "L": null, "D": null, "N": null },
+      "daypartLabel": "Check store hours",
+      "scopeType": "account",
+      "noDelivery": true,
+      "decisionChips": ["King George"],
+      "summary": "$5 sweet-and-salty snack offer observed at 5320 James Madison Pkwy, King George (Dec 21, 2026; exact item calories unverified).",
+      "lunchStatus": "eligible",
+      "lunchNote": "Check King George store hours",
+      "source": "BK app (5320 James Madison Pkwy, King George)",
+      "sources": [
+        {
+          "label": "BK app — 5320 James Madison Pkwy, King George, VA",
+          "url": null
+        }
+      ],
+      "checkedDate": "2026-12-21",
+      "startDate": null,
+      "startDateNote": "Start date unknown",
+      "endDate": null,
+      "endDateStatus": "unknown",
+      "endDateNote": "Expiry not verified",
+      "accountLocationDependence": "King George pickup selected (5320 James Madison Parkway); NOT verified for Fredericksburg",
+      "bannerRestrictionShort": "King George only · Royal Perks · Exact calories unverified",
+      "dependenceLevel": "account-location",
+      "stackingNote": "Stacking unverified; check terms.",
+      "restrictions": [
+        "Observed at 5320 James Madison Parkway, King George, VA; exact snack contents/calories unverified.",
+        "Not verified for Fredericksburg; tax extra."
+      ]
+    }
+  ],
+  "loyaltyPrograms": {
+    "disclaimerTitle": "Observed Balances, Base Earning & Redemption Tiers — Unranked Across Chains",
+    "disclaimerBody": "Observed account balances (Dec 21, 2026): McDonald's 18,693 pts, Buffalo Wild Wings 5,652 pts, Wendy's 260 pts, Domino's 10 pts, Burger King 0 crowns (KFC & Chick-fil-A signed out). Programs are NOT ranked and raw points must NOT be equated across chains.",
+    "programs": [
+      {
+        "id": "mymcdonalds-rewards",
+        "chain": "McDonald's",
+        "chainColor": "#B86B00",
+        "programName": "MyMcDonald's Rewards",
+        "balanceObserved": "18,693 pts",
+        "earningHeadline": "100 pts / $1",
+        "earningConditionShort": "18,693 pts observed (Dec 21) · 1,500–7,000 pt tiers · Limit 1 reward/person/visit",
+        "redemptionStatus": "1,500–7,000 pt tiers observed below",
+        "earningDetails": "Earn 100 points per $1 on eligible products at participating locations.",
+        "howToEarn": "Opt in with the McDonald's app; present your 4-digit code before ordering or order in-app.",
+        "keyRules": [
+          "Observed balance on Dec 21, 2026: 18,693 points (545 Ferry Rd, Fredericksburg selected).",
+          "Tiers observed: 1,500 (cone/pie), 2,000 (McChicken/cheeseburger), 3,500 (med fries/6 nuggets), 4,000 ($3 off), 5,000 (lg fries/lg frappe/Filet-O-Fish), 7,000 (Happy Meal/10 nuggets/Big Mac 580 Cal, $6.89 reg.).",
+          "Limit one offer/reward per person per visit; stacking unverified; check terms."
+        ],
+        "dealStatusNote": "18,693 pts observed; 1 reward/offer per person/visit.",
+        "sourceLabel": "mcdonalds.com — MyMcDonald's Rewards",
+        "sourceUrl": "https://www.mcdonalds.com/us/en-us/mymcdonalds.html",
+        "checkedDate": "2026-12-21"
+      },
+      {
+        "id": "wendys-rewards",
+        "chain": "Wendy's",
+        "chainColor": "#C92A3E",
+        "programName": "Wendy's Rewards",
+        "balanceObserved": "260 pts",
+        "earningHeadline": "10 pts / $1",
+        "earningConditionShort": "260 pts observed (Dec 21) · 200: 4-pc nuggets/breakfast potatoes · 250: sm Frosty (300: sm fries)",
+        "redemptionStatus": "200 / 250 pt tiers reachable (300 pt sm fries above balance)",
+        "earningDetails": "Earn 10 points per $1 spent at participating U.S. Wendy's locations.",
+        "howToEarn": "Register and use an account; order in the Wendy's app or online, or scan your QR code in restaurant.",
+        "keyRules": [
+          "Observed balance on Dec 21, 2026: 260 points (no store selected).",
+          "Observed rewards: 200 pts (4-piece nuggets or small breakfast potatoes), 250 pts (small Frosty); small fries require 300 pts (above current balance).",
+          "Wendy's app offers generally prohibit combining with another offer or combo/meal deal; check terms."
+        ],
+        "dealStatusNote": "260 pts observed — covers 200-pt or 250-pt reward.",
+        "sourceLabel": "wendys.com/rewards",
+        "sourceUrl": "https://www.wendys.com/rewards",
+        "checkedDate": "2026-12-21"
+      },
+      {
+        "id": "bww-blazin-rewards",
+        "chain": "Buffalo Wild Wings",
+        "chainColor": "#D4A017",
+        "programName": "Blazin' Rewards",
+        "balanceObserved": "5,652 pts",
+        "earningHeadline": "Blazin Member",
+        "earningConditionShort": "1638 Carl D. Silver Pkwy · 600/700/875/900 pt catalog · 875-pt Cookie Skillet = $8.49 / 860 Cal · Points deducted on select",
+        "redemptionStatus": "600–900 pt tiers observed below (multi-reward/stacking unverified)",
+        "earningDetails": "Blazin Member with 5,652 points observed on Dec 21, 2026 (pickup selected at 1638 Carl D. Silver Parkway, Fredericksburg).",
+        "howToEarn": "Sign into Buffalo Wild Wings app and select a participating restaurant.",
+        "keyRules": [
+          "Observed balance on Dec 21, 2026: Blazin Member, 5,652 points (1638 Carl D. Silver Pkwy, Fredericksburg; distance unverified; no reward activated).",
+          "Catalog observed: 600 pts (chips & salsa, or reg. fries/wedges/tots), 700 pts (garden side salad or mac & cheese), 875 pts (Triple Chocolate Chip Cookie Skillet — $8.49 / 860 Cal local pickup menu), 900 pts (kids meal, reg. cheese curds, or onion rings).",
+          "Official BWW terms: points are immediately deducted when a reward is selected, and each reward can only be used once.",
+          "Multiple rewards per order and stacking with Blazin' free dessert ($15+ min thru Dec 27) or $19.99 Pick 6 Meal for Two are unverified."
+        ],
+        "dealStatusNote": "5,652 pts observed; points deducted upon selection; multi-reward & stacking unverified.",
+        "sourceLabel": "buffalowildwings.com/rewards",
+        "sourceUrl": "https://www.buffalowildwings.com/rewards/",
+        "checkedDate": "2026-12-21"
+      },
+      {
+        "id": "dominos-rewards",
+        "chain": "Domino's",
+        "chainColor": "#17569B",
+        "programName": "Domino's Rewards",
+        "balanceObserved": "10 pts",
+        "earningHeadline": "10 pts / $5+ order",
+        "earningConditionShort": "10 pts observed (below 20-pt tier) · Unearned $3 pizza challenge needs $29.44 more by Jan 3",
+        "redemptionStatus": "Below 20-pt minimum (20 / 40 / 60-pt tiers below)",
+        "earningDetails": "Orders of $5 or more (excluding tips and donations) earn 10 points.",
+        "howToEarn": "Enroll with a Domino's profile before ordering.",
+        "keyRules": [
+          "Observed balance on Dec 21, 2026: 10 points (below 20-point first reward tier).",
+          "My Deals showed only an unearned challenge: spend $29.44 more by Jan 3 for a $3 medium 2-topping pizza. No free pizza was confirmed.",
+          "Limit: one qualifying order per calendar day; points available in ~48 hours; checkout total includes tax, delivery charge, and coupon discounts (excludes tips/donations)."
+        ],
+        "dealStatusNote": "10 pts observed (below 20-pt tier); no free pizza confirmed.",
+        "sourceLabel": "dominos.com — Rewards FAQ",
+        "sourceUrl": "https://www.dominos.com/en/pages/content/customer-service/faq?faqsection=rewards",
+        "checkedDate": "2026-12-21"
+      },
+      {
+        "id": "bk-royal-perks",
+        "chain": "Burger King",
+        "chainColor": "#D62300",
+        "programName": "Royal Perks",
+        "balanceObserved": "0 crowns",
+        "earningHeadline": "0 crowns observed",
+        "earningConditionShort": "5320 James Madison Pkwy (King George) selected · Base crown rate unverified in snapshot",
+        "redemptionStatus": "0 crowns on account",
+        "earningDetails": "0 crowns observed in the BK app on Dec 21, 2026 (King George pickup selected).",
+        "howToEarn": "Activate Royal Perks offers in the BK app or on bk.com before ordering.",
+        "keyRules": [
+          "Observed balance on Dec 21, 2026: 0 crowns.",
+          "King George pickup selected (5320 James Madison Parkway); Fredericksburg store participation unverified.",
+          "One offer per account per day/transaction on observed offers; stacking unverified."
+        ],
+        "dealStatusNote": "0 crowns observed; welcome offers (pick 1) not activated.",
+        "sourceLabel": "bk.com/rewards",
+        "sourceUrl": "https://www.bk.com/rewards",
+        "checkedDate": "2026-12-21"
+      },
+      {
+        "id": "chipotle-rewards",
+        "chain": "Chipotle",
+        "chainColor": "#7B2D26",
+        "programName": "Chipotle Rewards",
+        "balanceObserved": "Unchecked",
+        "earningHeadline": "10 pts / $1",
+        "earningConditionShort": "App or website enrollment · 1 qualifying purchase/year prevents expiry · No deal verified",
+        "redemptionStatus": "Redemption tiers & account balance unverified",
+        "earningDetails": "Enroll via the Chipotle app or website and earn 10 points per $1 spent.",
+        "howToEarn": "Enroll via the Chipotle app or website and scan/sign in when ordering.",
+        "keyRules": [
+          "At least one qualifying purchase per year keeps points from expiring.",
+          "No Chipotle deal or account balance was verified in this snapshot.",
+          "Stacking unverified; check terms."
+        ],
+        "dealStatusNote": "No Chipotle deal was verified — listed for ongoing loyalty rules only.",
+        "hasVerifiedDeal": false,
+        "sourceLabel": "chipotle.com/rewards",
+        "sourceUrl": "https://www.chipotle.com/rewards",
+        "checkedDate": "2026-12-21"
+      }
+    ],
+    "redemptionSnapshots": {
+      "disclaimerTitle": "Observed Redemption Tiers — Limited Scope, Not a Universal Winner",
+      "disclaimerBody": "Observed Dec 21, 2026 in-app and on official pages. Do NOT equate point counts across chains. McDonald's enforces limit 1 offer/reward per person/visit (18,693 pts). BWW deducts points upon selecting a reward (single-use; multiple rewards/order & stacking unverified; 5,652 pts, none activated). Domino's reward calories are unverified (10 pts, below 20-pt tier); Wendy's 260 pts reach 200 or 250-pt tiers.",
+      "mcdonalds2000Tier": {
+        "chain": "McDonald's",
+        "programName": "MyMcDonald's Rewards — Observed Tiers (18,693 pts · 1/visit)",
+        "pointsCost": 2000,
+        "checkedDate": "2026-12-21",
+        "rewardsPageLabel": "MyMcDonald's Rewards (official U.S. page)",
+        "rewardsPageUrl": "https://www.mcdonalds.com/us/en-us/mymcdonalds.html",
+        "scopeNote": "Observed Dec 21, 2026 at 545 Ferry Rd (18,693 pts; limit 1 offer/reward per person/visit). Standard-item official calories shown where verified; 1,500 (cone/pie), 4,000 ($3 off), and 7,000 (Happy Meal) vary by selection.",
+        "items": [
+          {
+            "id": "mcd-7000-big-mac",
+            "item": "Big Mac (7,000 pts · $6.89 reg.)",
+            "calories": 580,
+            "pointsCost": 7000,
+            "lunchStatus": "eligible",
+            "daypartNote": "Lunch / dinner · 545 Ferry Rd",
+            "foodTypes": ["burger"],
+            "sourceLabel": "Big Mac nutrition",
+            "sourceUrl": "https://www.mcdonalds.com/us/en-us/product/big-mac.html"
+          },
+          {
+            "id": "mcd-5000-large-fries",
+            "item": "Large Fries (5,000 pts)",
+            "calories": 480,
+            "pointsCost": 5000,
+            "lunchStatus": "eligible",
+            "daypartNote": "Also: Lg Frappe or Filet-O-Fish (380)",
+            "foodTypes": [],
+            "sourceLabel": "Large Fries nutrition",
+            "sourceUrl": "https://www.mcdonalds.com/us/en-us/product/large-french-fries.html"
+          },
+          {
+            "id": "mcd-7000-10pc-nuggets",
+            "item": "10-pc McNuggets (7,000 pts)",
+            "calories": 410,
+            "pointsCost": 7000,
+            "lunchStatus": "eligible",
+            "daypartNote": "Without sauces (+30–110 ea)",
+            "foodTypes": ["chicken"],
+            "sourceLabel": "10-pc Nuggets nutrition",
+            "sourceUrl": "https://www.mcdonalds.com/us/en-us/product/chicken-mcnuggets-10-piece.html"
+          },
+          {
+            "id": "mcd-2000-mcchicken",
+            "item": "McChicken (2,000 pts)",
+            "calories": 390,
+            "pointsCost": 2000,
+            "lunchStatus": "eligible",
+            "daypartNote": "Lunch / dinner menu",
+            "foodTypes": ["chicken"],
+            "sourceLabel": "McChicken nutrition",
+            "sourceUrl": "https://www.mcdonalds.com/us/en-us/product/mcchicken.html"
+          },
+          {
+            "id": "mcd-3500-med-fries",
+            "item": "Medium Fries (3,500 pts)",
+            "calories": 320,
+            "pointsCost": 3500,
+            "lunchStatus": "eligible",
+            "daypartNote": "Also: 6-pc Nuggets (250 Cal)",
+            "foodTypes": [],
+            "sourceLabel": "Med. Fries nutrition",
+            "sourceUrl": "https://www.mcdonalds.com/us/en-us/product/medium-french-fries.html"
+          },
+          {
+            "id": "mcd-2000-cheeseburger",
+            "item": "Cheeseburger (2,000 pts)",
+            "calories": 300,
+            "pointsCost": 2000,
+            "lunchStatus": "eligible",
+            "daypartNote": "Lunch / dinner menu",
+            "foodTypes": ["burger"],
+            "sourceLabel": "Cheeseburger nutrition",
+            "sourceUrl": "https://www.mcdonalds.com/us/en-us/product/cheeseburger.html"
+          },
+          {
+            "id": "mcd-2000-sausage-biscuit",
+            "item": "Sausage Biscuit (2,000 pts · public tier)",
+            "calories": 460,
+            "pointsCost": 2000,
+            "lunchStatus": "excluded",
+            "daypartNote": "Breakfast only — NOT lunchtime-available",
+            "foodTypes": [],
+            "sourceLabel": "Sausage Biscuit nutrition",
+            "sourceUrl": "https://www.mcdonalds.com/us/en-us/product/sausage-biscuit.html"
+          }
+        ]
+      },
+      "dominosTiers": {
+        "chain": "Domino's",
+        "programName": "Domino's Rewards — 20 / 40 / 60-Pt Tiers (10 pts on account)",
+        "checkedDate": "2026-12-17",
+        "sources": [
+          {
+            "label": "Domino's Rewards page",
+            "url": "https://www.dominos.com/en/pages/rewards/"
+          },
+          {
+            "label": "Domino's Rewards FAQ",
+            "url": "https://www.dominos.com/en/pages/content/customer-service/faq?faqsection=rewards"
+          }
+        ],
+        "rulesNote": "Account has 10 pts (below 20-pt tier). Redeem signed in; 1 reward/order; crust & extra toppings may add charges. Calories unverified for exact reward configurations.",
+        "tiers": [
+          {
+            "pointsCost": 20,
+            "options": "Choice of dip cup, 16-piece Bread Bites, or 20 oz drink",
+            "calorieStatus": "Calories unverified for exact reward configurations"
+          },
+          {
+            "pointsCost": 40,
+            "options": "32-piece Bread Bites or Stuffed Cheesy Bread",
+            "calorieStatus": "Calories unverified for exact reward configurations"
+          },
+          {
+            "pointsCost": 60,
+            "options": "Medium 2-topping pizza, pasta, oven-baked sandwich, or 3-piece Chocolate Lava Crunch Cakes",
+            "calorieStatus": "Calories unverified for exact reward configurations"
+          }
+        ]
+      },
+      "bwwBlazinTiers": {
+        "chain": "Buffalo Wild Wings",
+        "programName": "Blazin' Rewards — 600 / 700 / 875 / 900-Pt Catalog (5,652 pts · Blazin Member)",
+        "checkedDate": "2026-12-21",
+        "sources": [
+          {
+            "label": "BWW Rewards page",
+            "url": "https://www.buffalowildwings.com/rewards/"
+          },
+          {
+            "label": "BWW Nutrition Guide PDF (11/10/2026–02/23/2027)",
+            "url": "https://assets.ctfassets.net/6dxmiqksdkqb/2aJ36QwuCuSjtPCDZwKLsu/c4215ff23ff51fb345689798b30fc698/BWW_Nutrition_Guide__11-10-2026_-_02-23-2027_.pdf"
+          }
+        ],
+        "rulesNote": "Pickup selected: 1638 Carl D. Silver Pkwy, Fredericksburg (distance unverified). Official terms: points are immediately deducted when a reward is selected; each reward can only be used once. Multiple rewards per order & stacking with Blazin' free dessert or $19.99 Pick 6 are unverified. No reward activated.",
+        "tiers": [
+          {
+            "pointsCost": 600,
+            "options": "Chips & salsa, or regular fries, wedges, or tots",
+            "calorieNote": "PDF guide: reg. fries 370, reg. wedges 370, reg. tots 620, chips & salsa 520 side / 860 app (verify reward portion before selecting)",
+            "verifiedLocal": false
+          },
+          {
+            "pointsCost": 700,
+            "options": "Garden side salad or mac & cheese",
+            "calorieNote": "PDF guide: garden side salad 90 w/o dressing (dressing +140–340), side mac & cheese 590",
+            "verifiedLocal": false
+          },
+          {
+            "pointsCost": 875,
+            "options": "Triple Chocolate Chip Cookie Skillet (1 reward)",
+            "calorieNote": "Verified local pickup menu: $8.49 & 860 Cal (PDF: 660 base + 160 ice cream + 45 choc. sauce)",
+            "verifiedLocal": true
+          },
+          {
+            "pointsCost": 900,
+            "options": "Kids meal, regular cheese curds, or regular onion rings",
+            "calorieNote": "PDF guide: reg. onion rings w/ dip 820, side cheese curds w/ dip 790 (app 1,320), kids meal varies (verify exact portion)",
+            "verifiedLocal": false
+          }
+        ]
+      }
+    }
+  },
+  "calorieSnapshots": {
+    "disclaimerTitle": "Unranked Reference Snapshots — Different Channels & Portions",
+    "disclaimerBody": "Separate Dec 17 Washington, DC single-store menu checks (carryout vs. Uber Eats delivery menu; single sandwiches vs. 8-slice whole pizza). NOT ranked and NOT comparable to Fredericksburg or King George offers. Pre-tax/fees.",
+    "entries": [
+      {
+        "id": "wendys-double-stack-dc",
+        "chain": "Wendy's",
+        "item": "Double Stack",
+        "channel": "Carryout",
+        "channelType": "carryout",
+        "location": "3900 Georgia Ave NW, Washington, DC",
+        "source": "Wendy's carryout menu check",
+        "checkedDate": "2026-12-17",
+        "priceUsd": 3.99,
+        "caloriesTotal": 380,
+        "calorieBasis": "380 Cal per sandwich",
+        "portionType": "Single sandwich",
+        "notes": "Carryout menu price before tax and any unshown fees."
+      },
+      {
+        "id": "mcdonalds-mcdouble-ubereats-dc",
+        "chain": "McDonald's",
+        "item": "McDouble",
+        "channel": "Uber Eats Delivery Menu",
+        "channelType": "delivery",
+        "location": "17th & Pennsylvania Ave, Washington, DC",
+        "source": "Uber Eats delivery menu",
+        "checkedDate": "2026-12-17",
+        "priceUsd": 4.49,
+        "caloriesTotal": 390,
+        "calorieBasis": "390 Cal per sandwich",
+        "portionType": "Single sandwich",
+        "notes": "Third-party delivery menu price often includes markup and excludes unshown tax, delivery/service fees, and tip."
+      },
+      {
+        "id": "dominos-med-cheese-dc",
+        "chain": "Domino's",
+        "item": "Medium (12-inch) Hand-Tossed Cheese Pizza",
+        "channel": "Carryout",
+        "channelType": "carryout",
+        "location": "2701 14th St NW, Washington, DC",
+        "source": "Domino's carryout pizza builder check",
+        "checkedDate": "2026-12-17",
+        "priceUsd": 12.49,
+        "caloriesTotal": 1680,
+        "caloriesPerServing": 210,
+        "servings": 8,
+        "configuration": "12-inch hand-tossed builder: robust tomato sauce, normal cheese, and garlic crust seasoning",
+        "calorieBasis": "210 Cal per slice × 8 slices (≈ 1,680 Cal total, subject to rounding) — from the specific 12-inch hand-tossed builder configuration above",
+        "separateReferenceNote": "Separate Cal-O-Meter default showed 200 Cal/slice (not merged with the 210 Cal/slice builder figure; cause of discrepancy is unverified).",
+        "portionType": "Whole pizza (8 slices)",
+        "notes": "Carryout menu price before tax and any unshown fees. Calorie ratio uses only the 210 Cal/slice builder figure and is subject to menu rounding."
+      }
+    ]
+  },
+  "nearbyChains": {
+    "heading": "Local Store Verification Status — Unverified / Signed-Out Chains",
+    "subtitle": "Distinct from verified app deals & unranked · Filtered by selected area",
+    "entries": [
+      {
+        "id": "bk-fredericksburg-unverified",
+        "area": "fredericksburg",
+        "chain": "Burger King",
+        "chainColor": "#D62300",
+        "statusType": "verification-pending",
+        "statusLabel": "Fredericksburg Unverified · King George Separate",
+        "location": "426 Kings Highway, Fredericksburg, VA 22405 (nearby store; not selected in app)",
+        "locationUrl": "https://www.bk.com/store-locator",
+        "locationLabel": "BK store locator",
+        "checkedDate": "2026-12-21",
+        "appDealStatus": "Fredericksburg BK participation & local prices are unverified.",
+        "pendingNote": "Your BK app check had King George (5320 James Madison Pkwy) selected — switch to King George above to view those offers. Do not assume King George prices or BOGO participation apply at 426 Kings Hwy, Fredericksburg."
+      },
+      {
+        "id": "kfc-fredericksburg-signed-out",
+        "area": "fredericksburg",
+        "chain": "KFC",
+        "chainColor": "#A3080C",
+        "statusType": "verification-pending",
+        "statusLabel": "Signed Out · No Local Price Verified",
+        "location": "10243 Patriot Hwy, Fredericksburg, VA 22408 (no store selected in app)",
+        "locationUrl": "https://locations.kfc.com/va/fredericksburg",
+        "locationLabel": "KFC Fredericksburg locations",
+        "checkedDate": "2026-12-21",
+        "appDealStatus": "KFC app was signed out; members-only BOGO bowl combos shown with no selected store or local price.",
+        "pendingNote": "No personalized points, local store selection, or Fredericksburg pricing were verified on Dec 21, 2026."
+      },
+      {
+        "id": "cfa-fredericksburg-signed-out",
+        "area": "fredericksburg",
+        "chain": "Chick-fil-A",
+        "chainColor": "#E51636",
+        "statusType": "verification-pending",
+        "statusLabel": "Signed Out · No Local Offer Verified",
+        "location": "4220 Plank Rd / 1698 Carl D Silver Pkwy, Fredericksburg, VA (no store selected)",
+        "locationUrl": "https://www.chick-fil-a.com/locations/va/fredericksburg",
+        "locationLabel": "Chick-fil-A Fredericksburg locations",
+        "checkedDate": "2026-12-21",
+        "appDealStatus": "Chick-fil-A app was signed out; no personalized points or local Fredericksburg offer verified.",
+        "pendingNote": "King George regular menu snapshot ($9.29) is kept under the King George location selector — do not treat King George pricing as Fredericksburg pricing."
+      },
+      {
+        "id": "cfa-king-george-va",
+        "area": "king-george",
+        "chain": "Chick-fil-A",
+        "chainColor": "#E51636",
+        "statusType": "regular-menu",
+        "statusLabel": "Regular Menu Price · Not a Deal (Dec 17)",
+        "location": "16423 Commerce Drive, King George, VA 22485",
+        "locationUrl": "https://www.chick-fil-a.com/locations/va/king-george",
+        "locationLabel": "Chick-fil-A King George location",
+        "checkedDate": "2026-12-17",
+        "appDealStatus": "Signed out on Dec 21 — no personalized points or local app offer verified.",
+        "menuSnapshot": {
+          "item": "Chick-fil-A Sandwich Meal",
+          "priceUsd": 9.29,
+          "caloriesTotal": 1150,
+          "proteinGrams": 34,
+          "comboItems": [
+            { "icon": "chicken-sandwich", "label": "Sandwich + CFA Sauce (560)" },
+            { "icon": "fries", "label": "Med. Waffle Fries (420)" },
+            { "icon": "drink", "label": "Med. Coca-Cola (170)" }
+          ],
+          "sourceLabel": "Guest web pickup menu (King George selected, Dec 17)",
+          "sourceUrl": "https://order.chick-fil-a.com/menu/mobile-meals/cfa-sandwich-meal",
+          "caveat": "Regular menu-price snapshot from Dec 17, 2026 (NOT a verified discount or app-only deal). Pretax and unranked; local pricing, customizations, sauce/drink swaps, and nutrition may vary."
+        }
+      },
+      {
+        "id": "kfc-king-george-va",
+        "area": "king-george",
+        "chain": "KFC",
+        "chainColor": "#A3080C",
+        "statusType": "verification-pending",
+        "statusLabel": "Verification Pending · Signed Out",
+        "location": "5400 James Madison Parkway, King George, VA 22485",
+        "locationUrl": "https://locations.kfc.com/va/king-george/5400-james-madison-parkway-020974",
+        "locationLabel": "KFC King George location page",
+        "checkedDate": "2026-12-21",
+        "appDealStatus": "Signed out on Dec 21; members-only BOGO bowl combos shown without selected store or local price.",
+        "pendingNote": "Official location page lists 5400 James Madison Parkway, King George, VA 22485, but Dec 17 guest pickup search returned only La Plata, MD and Dec 21 app was signed out. Local participation, pricing, and deals remain unverified."
+      }
+    ]
+  }
+}
