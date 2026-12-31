@@ -385,6 +385,9 @@ test('built dist/ artifacts serve cleanly with location selector, ~3k meal secti
     const htmlRes = await fetch(`http://127.0.0.1:${port}/`);
     assert.equal(htmlRes.status, 200);
     const htmlText = await htmlRes.text();
+    const embedded = htmlText.match(/<script id="deals-bootstrap" type="application\/json">([\s\S]+?)<\/script>/);
+    assert.ok(embedded);
+    assert.deepEqual(JSON.parse(embedded[1]), dataset);
     assert.ok(htmlText.indexOf('data-location-filter="fredericksburg"') > 0);
     assert.ok(htmlText.indexOf('data-location-filter="king-george"') > 0);
     assert.ok(htmlText.indexOf('id="banners"') < htmlText.indexOf('id="meal-target"'));

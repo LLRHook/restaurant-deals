@@ -32,7 +32,8 @@ writeFileSync(resolve(distDir, 'data/deals.json'), JSON.stringify(parsedData, nu
 const safeBootstrapJson = JSON.stringify(parsedData).replaceAll('<', '\\u003c');
 const bootstrapTag = `<script id="deals-bootstrap" type="application/json">${safeBootstrapJson}</script>`;
 const indexTemplate = readFileSync(resolve(srcDir, 'index.html'), 'utf8');
-const indexBuilt = indexTemplate.replace('<!--__DEALS_BOOTSTRAP__-->', bootstrapTag);
+// Replacement strings expand dollar sequences in prices and offer copy.
+const indexBuilt = indexTemplate.replace('<!--__DEALS_BOOTSTRAP__-->', () => bootstrapTag);
 
 writeFileSync(resolve(distDir, 'index.html'), indexBuilt, 'utf8');
 

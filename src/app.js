@@ -41,6 +41,8 @@ const LOCATION_UI_META = {
 
 const state = {
   data: null,
+  scopedOffers: [],
+  cards: [],
   viewerIsoDate: getLocalIsoDate(),
   location: 'fredericksburg',
   category: 'all',
@@ -53,21 +55,25 @@ const state = {
 };
 
 async function loadDealsData() {
-  try {
-    const response = await fetch('./data/deals.json', { cache: 'no-store' });
-    if (response.ok) {
-      return await response.json();
+  // The build validates and embeds the same snapshot it writes to data/deals.json.
+  // Use that snapshot for the whole page, including offline previews.
+  const embedded = document.getElementById('deals-bootstrap')?.textContent;
+  if (embedded?.trim()) {
+    try {
+      const data = JSON.parse(embedded);
+      if (data?.meta && Array.isArray(data.offers) && data.mealComparison &&
+          Array.isArray(data.loyaltyPrograms?.programs) &&
+          Array.isArray(data.calorieSnapshots?.entries) && data.nearbyChains) {
+        return data;
+      }
+    } catch {
+      // A missing or malformed inline snapshot can still use the standalone file.
     }
-  } catch {
-    // Fallback for file:// viewing where fetch('./data/deals.json') is blocked by browser CORS.
   }
 
-  const bootstrapEl = document.getElementById('deals-bootstrap');
-  if (bootstrapEl && bootstrapEl.textContent.trim()) {
-    return JSON.parse(bootstrapEl.textContent);
-  }
-
-  throw new Error('Could not load deals dataset from ./data/deals.json');
+  const response = await fetch('./data/deals.json', { cache: 'no-store' });
+  if (!response.ok) throw new Error('Could not load deals dataset from ./data/deals.json');
+  return response.json();
 }
 
 function renderStaticMeta(data) {
@@ -122,8 +128,7 @@ function renderChainFilterButtons(offers) {
   const container = document.getElementById('chain-filters');
   if (!container) return;
 
-  const scopedOffers = offers.filter((o) => matchesLocation(o.area, state.location));
-  const uniqueChains = [...new Set(scopedOffers.map((o) => o.chain))].sort((a, b) => a.localeCompare(b));
+  const uniqueChains = [...new Set(offers.map((o) => o.chain))].sort((a, b) => a.localeCompare(b));
 
   if (state.chain !== 'all' && !uniqueChains.includes(state.chain)) {
     state.chain = 'all';
@@ -224,29 +229,35 @@ function renderLocationScopedSections() {
     nearbyContainer.innerHTML = renderNearbyChains(state.data.nearbyChains, state.location);
   }
 
-  renderChainFilterButtons(state.data.offers);
-  renderOffersView();
-}
-
-function renderOffersView() {
-  const areaScopedTotal = state.data.offers.filter((o) =>
-    matchesLocation(o.area, state.location)
-  ).length;
-
-  const filtered = filterOffers(state.data.offers, {
-    location: state.location,
-    category: state.category,
-    chain: state.chain,
-    foodType: state.foodType,
-    query: state.query,
-    verifiedEndOnly: state.verifiedEndOnly,
-    lunchOnly: state.lunchOnly
-  });
-
+  state.scopedOffers = state.data.offers.filter((o) => matchesLocation(o.area, state.location));
+  renderChainFilterButtons(state.scopedOffers);
+  // Build the SVGs and drawers once per location. Typing only changes visibility.
   const grid = document.getElementById('offers-grid');
   if (grid) {
-    grid.innerHTML = renderOfferCards(filtered, state.viewerIsoDate, state.data.meta.lastChecked);
+    grid.innerHTML = state.scopedOffers.length
+      ? renderOfferCards(state.scopedOffers, state.viewerIsoDate, state.data.meta.lastChecked)
+      : '';
+    state.cards = Array.from(grid.querySelectorAll('.offer-card'));
   }
+  renderOffersView(true);
+}
+
+function renderOffersView(initial = false) {
+  const areaScopedTotal = state.scopedOffers.length;
+  const filtered = filterOffers(state.scopedOffers, state);
+  // filterOffers preserves input order. Avoid repeated DOM writes for unchanged matches.
+  let next = 0;
+  for (const [index, card] of state.cards.entries()) {
+    const visible = state.scopedOffers[index] === filtered[next];
+    if (visible) next++;
+    if (card.hidden === visible) {
+      // A restored result should appear immediately, without replaying its entrance.
+      if (!initial) card.style.animation = 'none';
+      card.hidden = !visible;
+    }
+  }
+  const empty = document.getElementById('offers-empty');
+  if (empty) empty.hidden = filtered.length > 0;
 
   const countEl = document.getElementById('offers-result-count');
   if (countEl) {
@@ -287,6 +298,13 @@ function renderCalorieView() {
 
 function bindEvents() {
   document.addEventListener('click', (event) => {
+    const banner = event.target.closest('#featured-banners a[href^="#offer-"]');
+    if (banner && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      // Restore the banner target before the browser follows the fragment.
+      if (document.getElementById(banner.hash.slice(1))?.hidden) resetFilters();
+      return;
+    }
+
     const locBtn = event.target.closest('[data-location-filter]');
     if (locBtn) {
       const nextLoc = locBtn.dataset.locationFilter;
@@ -350,21 +368,22 @@ function bindEvents() {
     });
   }
 
-  const resetBtn = document.getElementById('reset-filters-btn');
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      state.category = 'all';
-      state.chain = 'all';
-      state.foodType = 'all';
-      state.query = '';
-      state.verifiedEndOnly = false;
-      state.lunchOnly = false;
-      if (searchInput) searchInput.value = '';
-      if (verifiedCheckbox) verifiedCheckbox.checked = false;
-      if (lunchCheckbox) lunchCheckbox.checked = false;
-      renderOffersView();
-    });
+  function resetFilters() {
+    state.category = 'all';
+    state.chain = 'all';
+    state.foodType = 'all';
+    state.query = '';
+    state.verifiedEndOnly = false;
+    state.lunchOnly = false;
+    if (searchInput) searchInput.value = '';
+    if (verifiedCheckbox) verifiedCheckbox.checked = false;
+    if (lunchCheckbox) lunchCheckbox.checked = false;
+    renderOffersView();
   }
+  document.getElementById('reset-filters-btn')?.addEventListener('click', () => {
+    resetFilters();
+    searchInput?.focus?.({ preventScroll: true });
+  });
 }
 
 async function init() {

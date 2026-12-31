@@ -19,11 +19,11 @@ A zero-dependency, mobile-responsive static website for scanning fast-food deals
 - `data/deals.json` — Single source of truth for offers, `mealComparison`, `nearbyChains`, `loyaltyPrograms`, and `calorieSnapshots`.
 - `src/index.html` — Semantic page shell with sticky header, area selector, and collapsible caveats drawers.
 - `src/render.js` — Pure DOM-free rendering, SVG combo artwork, date/freshness logic, and filtering helpers (shared by browser and tests).
-- `src/app.js` — Client state, JSON/bootstrap loading, and interactive filter bindings.
+- `src/app.js` — Reads the embedded snapshot first, fetches the JSON file only as a fallback, and reuses deal cards while filtering. Open drawers survive search and reset within the same area.
 - `src/styles.css` — Responsive grid layout, visual combo stages, and `prefers-reduced-motion` support.
 - `src/favicon.svg` — Burger icon with trailing airstream speed lines behind it.
 - `scripts/validate-data.mjs` — Schema, URL, area, and provenance validator for `data/deals.json`.
-- `scripts/build.mjs` — Validates data and writes the static `dist/` output (with inline bootstrap fallback).
+- `scripts/build.mjs` — Validates data and writes the static `dist/` output. Rebuild and publish the HTML and JSON together for every snapshot update.
 - `scripts/preview.mjs` — Zero-dependency local HTTP preview server for `dist/`.
 - `tests/deals.test.mjs` — Automated unit, rendering, location-separation, privacy, and live `dist/` HTTP smoke tests (`node --test`).
 - `vercel.json` — Vercel static build configuration (`npm run build` -> `dist`).
