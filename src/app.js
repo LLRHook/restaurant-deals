@@ -1,4 +1,3 @@
-import { mountPickup } from './pickup.js';
 import {
   escapeHtml,
   filterCalorieEntries,
@@ -213,7 +212,6 @@ function loadShortlist() {
 
 // Search and filter changes never rebuild this list or touch browser storage.
 function renderShortlist() {
-  state.planner?.sync(state.location, state.viewerIsoDate, state.saved);
   const list = document.getElementById('saved-list');
   if (!list) return;
   const here = state.scopedOffers.filter(offer => state.saved.has(offer.id));
@@ -560,7 +558,6 @@ async function init() {
     }
     installPictograms(document.getElementById('food-icons'));
     loadShortlist();
-    state.planner = mountPickup(document.getElementById('pickup'), state.data);
     renderCatalog();
     renderStaticMeta(state.data);
     bindEvents();

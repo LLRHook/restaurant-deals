@@ -375,6 +375,12 @@ test('favicon SVG renders burger with airstreams behind it and XSS escaping work
 test('built dist/ artifacts serve cleanly with location selector, ~3k meal section, and reduced motion', async () => {
   const distDir = resolve(rootDir, 'dist');
   assert.ok(existsSync(resolve(distDir, 'index.html')));
+  const page = readFileSync(resolve(distDir, 'index.html'), 'utf8');
+  // Visitors land on the deals, under the site's own name.
+  assert.match(page, /<title>ValueLedger — Deals &amp; 3,000\+ Cal Meals<\/title>/);
+  assert.match(page, /<main id="main-content">\s*(?:<!--.*?-->\s*)?<section[^>]* id="banners"/);
+  assert.deepEqual(page.match(/<h1\b.*?<\/h1>/g), ['<h1 id="banners-heading">Top Deals</h1>']);
+  assert.match(page, /<link rel="stylesheet" href="\.\/assets\/ledger-[a-f0-9]{16}\.css" \/>\s*<script defer src="\.\/assets\/ledger-[a-f0-9]{16}\.js"><\/script>/);
   assert.ok(existsSync(resolve(distDir, 'data/deals.json')));
 
   const server = createPreviewServer(distDir);

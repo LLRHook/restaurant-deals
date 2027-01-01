@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ValueLedger — Pickup totals and restaurant deals</title>
+  <title>ValueLedger — Deals &amp; 3,000+ Cal Meals</title>
   <meta
     name="description"
-    content="Compare checkout totals, travel costs and group splits alongside local offers and loyalty points."
+    content="Visual fast-food deals, 3,000+ calorie meal comparison, Cal/$ bars, and loyalty points."
   />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
-  <link rel="stylesheet" href="./pickup.css" />
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs id="food-icons"></defs></svg>
@@ -19,7 +18,6 @@
   <!-- Single slim caveats bar -->
   <div class="status-bar" role="note" aria-label="Snapshot status and caveats">
     <div class="container status-bar-inner">
-      <span class="compact-status">Snapshot · <span data-last-checked>Dec 21, 2026</span></span>
       <span class="status-dot" aria-hidden="true"></span>
       <span id="sample-status-pill">Manual snapshot · Dec 21, 2026 · Not live · Excl. tax &amp; travel</span>
       <a class="status-link" href="#limits">Limits</a>
@@ -42,7 +40,6 @@
       </div>
 
       <nav class="site-nav" aria-label="Primary sections">
-        <a href="#pickup">Pickup</a>
         <a href="#banners">Top</a>
         <a href="#meal-target">3,000+ Cal</a>
         <a href="#deals-directory">Deals</a>
@@ -55,77 +52,12 @@
   </header>
 
   <main id="main-content">
-    <section id="pickup" class="pickup" aria-labelledby="pickup-heading">
-      <div class="container">
-        <div class="pickup-head">
-          <div>
-            <div class="pickup-kicker"><span class="area-dot"></span> <span data-plan="area"></span> · Group pickup</div>
-            <h1 id="pickup-heading">Which cart costs less?</h1>
-          </div>
-          <button type="button" class="pickup-demo" data-plan="example">Try example totals</button>
-        </div>
-        <p class="pickup-note" data-plan="empty" hidden>Two eligible listings are needed. Choose another area or All.</p>
-
-        <div data-plan="body">
-          <p class="pickup-note" id="cart-help">Enter two full checkout totals, including tax, fees and discounts. Blank travel costs count as $0. Confirm the offer in the store’s app.</p>
-          <p data-plan="example-note" class="practice" hidden>Fictional amounts for three people. Change the trip costs to see when the result flips.</p>
-          <div class="pickup-grid">
-            <div data-plan="carts" class="pickup-carts"></div>
-            <aside class="estimate" aria-label="Group totals">
-              <div class="pickup-money">
-                <label>People<input data-plan="people" type="text" maxlength="2" autocomplete="off" inputmode="numeric" aria-describedby="pickup-issues"></label>
-                <label>Group budget ($)<input data-plan="budget" type="text" maxlength="8" autocomplete="off" inputmode="decimal" placeholder="Optional" aria-describedby="pickup-issues"></label>
-              </div>
-              <p data-plan="headline" class="estimate-headline" role="status">Enter both checkout totals</p>
-              <div class="pickup-buttons">
-                <button data-plan="save" type="button" disabled>Save for today</button>
-                <button data-plan="download" type="button" disabled>Download split</button>
-              </div>
-            </aside>
-          </div>
-          <p id="pickup-issues" data-plan="error" role="alert" hidden></p>
-        </div>
-        <div class="pickup-actions">
-          <p data-plan="status" role="status"></p>
-          <div>
-            <button data-plan="saved" type="button" disabled>Use first two saves</button>
-            <button data-plan="clear" type="button">Reset inputs</button>
-            <button data-plan="forget" type="button" hidden>Forget saved totals</button>
-          </div>
-        </div>
-
-        <template data-plan="template">
-          <fieldset class="cart">
-            <legend class="visually-hidden" data-cart="name"></legend>
-            <div class="cart-title">
-              <span data-cart="letter" aria-hidden="true"></span>
-              <span data-cart="area"></span>
-              <a data-cart="link" target="_blank" rel="noopener noreferrer" hidden></a>
-            </div>
-            <label>
-              <span class="visually-hidden">Offer</span>
-              <select data-cart="offer" aria-describedby="pickup-issues"></select>
-            </label>
-            <div class="pickup-money">
-              <label>Checkout ($)<input type="text" data-cart="checkout" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="Enter total" aria-describedby="cart-help pickup-issues"></label>
-              <label>Round trip ($)<input type="text" data-cart="trip" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="0.00" aria-describedby="cart-help pickup-issues"></label>
-            </div>
-            <div class="cart-footer">
-              <strong data-cart="amount"></strong>
-              <span data-cart="shares"></span>
-            </div>
-            <span data-cart="limit" class="limit"></span>
-          </fieldset>
-        </template>
-      </div>
-    </section>
-
     <!-- 1. Compact Visual Top Banners -->
     <section class="band band-banners" id="banners" aria-labelledby="banners-heading">
       <div class="container">
         <div class="band-head">
           <div class="band-title-group">
-            <h2 id="banners-heading">Top Deals</h2>
+            <h1 id="banners-heading">Top Deals</h1>
             <span class="meta-chip meta-chip-loc" id="banners-area-chip">Fredericksburg</span>
           </div>
           <a class="head-jump-link" href="#meal-target">3,000+ Cal Meals &darr;</a>

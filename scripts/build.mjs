@@ -25,7 +25,7 @@ if (errors.length > 0) {
 rmSync(distDir, { recursive: true, force: true });
 mkdirSync(resolve(distDir, 'data'), { recursive: true });
 
-for (const asset of ['styles.css', 'pickup.css', 'app.js', 'render.js', 'pickup.js', 'favicon.svg']) {
+for (const asset of ['styles.css', 'app.js', 'render.js', 'favicon.svg']) {
   cpSync(resolve(srcDir, asset), resolve(distDir, asset));
 }
 
@@ -41,7 +41,6 @@ const indexBuilt = indexTemplate.replace('<!--__DEALS_BOOTSTRAP__-->', () => boo
 // point requests only the fingerprinted pair and icon, even on first load.
 const read = file => readFileSync(resolve(srcDir, file), 'utf8');
 const script = bundleScripts(read);
-const css = read('styles.css') + '\n' + read('pickup.css');
 mkdirSync(resolve(distDir, 'assets'), { recursive: true });
 function asset(kind, text) {
   const id = createHash('sha256').update(text).digest('hex').slice(0, 16);
@@ -49,12 +48,12 @@ function asset(kind, text) {
   writeFileSync(resolve(distDir, file), text, 'utf8');
   return './' + file;
 }
-const stylesheet = asset('css', css);
+const stylesheet = asset('css', read('styles.css'));
 const entry = asset('js', script);
 const favicon = asset('svg', read('favicon.svg'));
 const web = indexBuilt.replaceAll('./favicon.svg', favicon)
-  .replace('href="./styles.css"', 'href="' + stylesheet + '"')
-  .replace('<link rel="stylesheet" href="./pickup.css" />', '<script defer src="' + entry + '"></script>')
+  .replace('<link rel="stylesheet" href="./styles.css" />',
+    '<link rel="stylesheet" href="' + stylesheet + '" />\n  <script defer src="' + entry + '"></script>')
   .replace('<script type="module" src="./app.js"></script>', '');
 writeFileSync(resolve(distDir, 'index.html'), web, 'utf8');
 const portable = offlinePage(indexBuilt, read, script);

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Offline pickup comparison, group budgets, restaurant offers and loyalty references.",
+  "description": "Visual-first restaurant deals directory, 3,000+ calorie meal comparison, Cal/$ bars, and loyalty point tracker.",
   "scripts": {
     "validate": "node scripts/validate-data.mjs",
     "build": "node scripts/build.mjs",

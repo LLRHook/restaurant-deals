@@ -2412,3 +2412,6 @@ summary:focus-visible {
     transform: none !important;
   }
 }
+
+.loyalty-tile-chain { color: var(--ink-muted); }
+.inline-mini-drawer summary { display: inline-flex; align-items: center; min-height: 28px; }
