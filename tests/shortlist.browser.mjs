@@ -13,6 +13,7 @@ const html = read('index.html').replace('<!--__DEALS_BOOTSTRAP__-->', () =>
 const files = new Map([
   ['/', ['text/html', html]], ['/styles.css', ['text/css', read('styles.css')]],
   ['/app.js', ['text/javascript', read('app.js')]], ['/render.js', ['text/javascript', read('render.js')]],
+  ['/pickup.js', ['text/javascript', read('pickup.js')]], ['/pickup.css', ['text/css', read('pickup.css')]],
   ['/favicon.svg', ['image/svg+xml', read('favicon.svg')]]
 ]);
 

@@ -538,7 +538,7 @@ summary:focus-visible {
   padding: 0.66rem 0.78rem;
   box-shadow: var(--shadow-xs);
   animation: cardReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  animation-delay: calc(var(--stagger, 0) * 40ms);
+  animation-delay: min(100ms, calc(var(--stagger, 0) * 20ms));
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
@@ -580,7 +580,8 @@ summary:focus-visible {
   min-width: 3.35rem;
   padding: 0.32rem 0.52rem;
   border-radius: 10px;
-  background: var(--banner-accent, var(--ink));
+  background: var(--ink);
+  background: color-mix(in srgb, var(--banner-accent, var(--ink)) 76%, #0f172a);
   color: #ffffff;
   font-size: 0.94rem;
   font-weight: 800;
@@ -1188,7 +1189,7 @@ summary:focus-visible {
   box-shadow: var(--shadow-sm);
   scroll-margin-top: 4.8rem;
   animation: cardReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  animation-delay: calc(var(--stagger, 0) * 30ms);
+  animation-delay: min(90ms, calc(var(--stagger, 0) * 15ms));
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
@@ -1203,7 +1204,6 @@ summary:focus-visible {
 }
 
 .offer-card-expired {
-  opacity: 0.78;
   border-color: var(--danger-border);
 }
 
@@ -1530,6 +1530,9 @@ summary:focus-visible {
 }
 
 .source-link {
+  display: inline-block;
+  min-height: 26px;
+  line-height: 26px;
   color: var(--brand-blue);
   font-weight: 700;
   text-decoration: underline;
@@ -2372,6 +2375,18 @@ summary:focus-visible {
   }
 }
 
+/* Keep section targets below the sticky navigation, including after a
+   narrow-screen jump across the horizontal link list. */
+.band[id], #limits, #shortlist, .offer-card {
+  scroll-margin-top: 6rem;
+}
+
+@media (max-width: 960px) {
+  .band[id], #limits, #shortlist, .offer-card {
+    scroll-margin-top: 9rem;
+  }
+}
+
 /* Respect reduced motion preferences completely */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -2381,6 +2396,7 @@ summary:focus-visible {
   *,
   *::before,
   *::after {
+    animation-delay: 0s !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

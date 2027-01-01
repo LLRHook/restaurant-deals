@@ -65,12 +65,14 @@ test('embedded deals need no fetch or card rebuild while typing, clearing and re
   handlers.reset();
   assert.equal(grid.writes, 1);
   assert.equal(grid.cards, initial);
-  assert.ok(grid.cards.every(c => !c.hidden));
+  assert.equal(grid.cards.filter(c => !c.hidden).length, total);
+  assert.equal(grid.cards.length, dataset.offers.length);
   assert.equal(elements['reset-filters-btn'].hidden, true);
   handlers.click({ target: { closest: selector => selector === '[data-location-filter]'
     ? { dataset: { locationFilter: 'king-george' } } : null } });
-  assert.equal(grid.writes, 2);
-  assert.deepEqual(grid.cards.map(c => c.id),
+  assert.equal(grid.writes, 1);
+  assert.equal(grid.cards, initial);
+  assert.deepEqual(grid.cards.filter(c => !c.hidden).map(c => c.id),
     filterOffers(dataset.offers, { location: 'king-george' }).map(o => o.id));
 });
 
