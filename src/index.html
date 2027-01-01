@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs id="food-icons"></defs></svg>
   <a class="skip-link" href="#main-content">Skip to deals</a>
 
   <!-- Single slim caveats bar -->
@@ -42,6 +43,7 @@
         <a href="#banners">Top</a>
         <a href="#meal-target">3,000+ Cal</a>
         <a href="#deals-directory">Deals</a>
+        <a href="#shortlist" id="saved-link">Saved <span id="saved-count">0</span><span id="saved-temporary" hidden> · Temporary</span></a>
         <a href="#calorie-reference">Cal/$</a>
         <a href="#nearby-chains">Nearby</a>
         <a href="#loyalty-programs">Points</a>
@@ -110,6 +112,19 @@
           </details>
         </div>
 
+        <div class="shortlist" id="shortlist">
+          <details id="saved-comparison">
+            <summary>Compare saved <span id="saved-area-count"></span></summary>
+            <div id="saved-list"></div>
+          </details>
+          <label class="toggle-chip">
+            <input type="checkbox" id="saved-only" autocomplete="off" aria-controls="offers-grid" />
+            Saved only
+          </label>
+          <p id="storage-note" hidden></p>
+          <span class="sr-only" id="save-status" role="status"></span>
+        </div>
+
         <div class="toolbar" role="region" aria-label="Filter deals">
           <div class="toolbar-row">
             <div class="pill-group" role="group" aria-label="Category">
@@ -144,12 +159,20 @@
                 <input type="checkbox" id="verified-end-only" />
                 <span>End date known</span>
               </label>
+              <label class="toggle-chip" for="hide-past">
+                <input type="checkbox" id="hide-past" autocomplete="off" />
+                <span>Hide past windows</span>
+              </label>
               <button type="button" class="reset-btn" id="reset-filters-btn" hidden>Reset</button>
             </div>
           </div>
         </div>
 
-        <div class="offers-grid" id="offers-grid" aria-live="polite"></div>
+        <div class="offers-grid" id="offers-grid"></div>
+        <div class="empty-state" id="offers-empty" role="status" hidden>
+          <h3>No matching deals</h3>
+          <p id="empty-hint">Reset filters to see all deals.</p>
+        </div>
       </div>
     </section>
 
@@ -250,7 +273,7 @@
         </div>
       </div>
       <p class="footer-legal">
-        Stacking unverified where not explicitly stated; verify prices, tax, and fees in each official app.
+        Check stacking, local prices, fees and tax in the official app. <a href="./valueledger.html" download>Download the offline directory</a>
       </p>
     </div>
   </footer>

@@ -1,6 +1,8 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import { bundleScripts, offlinePage } from './offline.mjs';
 import { validateDataset } from './validate-data.mjs';
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -32,9 +34,30 @@ writeFileSync(resolve(distDir, 'data/deals.json'), JSON.stringify(parsedData, nu
 const safeBootstrapJson = JSON.stringify(parsedData).replaceAll('<', '\\u003c');
 const bootstrapTag = `<script id="deals-bootstrap" type="application/json">${safeBootstrapJson}</script>`;
 const indexTemplate = readFileSync(resolve(srcDir, 'index.html'), 'utf8');
-const indexBuilt = indexTemplate.replace('<!--__DEALS_BOOTSTRAP__-->', bootstrapTag);
+// Replacement strings expand dollar sequences in prices and offer copy.
+const indexBuilt = indexTemplate.replace('<!--__DEALS_BOOTSTRAP__-->', () => bootstrapTag);
 
-writeFileSync(resolve(distDir, 'index.html'), indexBuilt, 'utf8');
+// Keep source modules available for older cached pages. The new entry
+// point requests only the fingerprinted pair and icon, even on first load.
+const read = file => readFileSync(resolve(srcDir, file), 'utf8');
+const script = bundleScripts(read);
+mkdirSync(resolve(distDir, 'assets'), { recursive: true });
+function asset(kind, text) {
+  const id = createHash('sha256').update(text).digest('hex').slice(0, 16);
+  const file = 'assets/ledger-' + id + '.' + kind;
+  writeFileSync(resolve(distDir, file), text, 'utf8');
+  return './' + file;
+}
+const stylesheet = asset('css', read('styles.css'));
+const entry = asset('js', script);
+const favicon = asset('svg', read('favicon.svg'));
+const web = indexBuilt.replaceAll('./favicon.svg', favicon)
+  .replace('<link rel="stylesheet" href="./styles.css" />',
+    '<link rel="stylesheet" href="' + stylesheet + '" />\n  <script defer src="' + entry + '"></script>')
+  .replace('<script type="module" src="./app.js"></script>', '');
+writeFileSync(resolve(distDir, 'index.html'), web, 'utf8');
+const portable = offlinePage(indexBuilt, read, script);
+writeFileSync(resolve(distDir, 'valueledger.html'), portable, 'utf8');
 
 console.log(
   `Built dist/ successfully (${parsedData.offers.length} offers, ${parsedData.loyaltyPrograms.programs.length} loyalty programs, ${parsedData.calorieSnapshots.entries.length} calorie snapshots).`

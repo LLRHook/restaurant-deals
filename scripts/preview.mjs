@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { gzipSync, brotliCompressSync, constants } from 'node:zlib';
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, extname, normalize, resolve } from 'node:path';
@@ -18,6 +20,7 @@ const MIME_TYPES = {
 };
 
 export function createPreviewServer(directory = distDir) {
+  const cache = new Map();
   return createServer((req, res) => {
     const reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
     let pathname = decodeURIComponent(reqUrl.pathname);
@@ -44,12 +47,42 @@ export function createPreviewServer(directory = distDir) {
 
     const ext = extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-    const body = readFileSync(filePath);
-    res.writeHead(200, {
-      'Content-Type': contentType,
-      'Cache-Control': 'no-store'
-    });
-    res.end(body);
+    const info = statSync(filePath);
+    const version = [info.size, info.mtimeMs, info.ctimeMs].join('-');
+    let entry = cache.get(filePath);
+    if (!entry || entry.version !== version) {
+      const identity = readFileSync(filePath);
+      const hash = createHash('sha256').update(identity).digest('hex');
+      entry = { version, identity, etag: 'W/"' + hash + '"' };
+      if (cache.size >= 32) cache.clear();
+      cache.set(filePath, entry);
+    }
+    const immutable = /^\/assets\/ledger-[a-f0-9]{16}\.(?:css|js|svg)$/.test(pathname);
+    const headers = {
+      'Content-Type': contentType, 'Vary': 'Accept-Encoding',
+      'Cache-Control': immutable ? 'public, max-age=31536000, immutable' : 'no-cache',
+      'ETag': entry.etag
+    };
+    if (req.headers['if-none-match'] === entry.etag) {
+      res.writeHead(304, headers);
+      res.end();
+      return;
+    }
+    const accepted = (req.headers['accept-encoding'] || '').toLowerCase().split(',')
+      .map(token => token.trim().split(/\s*;\s*q=/))
+      .filter(([name, q = '1']) => ['br', 'gzip'].includes(name) && Number(q) > 0)
+      .sort((a, b) => Number(b[1] || '1') - Number(a[1] || '1'));
+    let body = entry.identity;
+    const format = accepted[0]?.[0];
+    if (format && body.length >= 1024 && !['.png', '.ico'].includes(ext)) {
+      entry[format] ??= format === 'br'
+        ? brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 4 } })
+        : gzipSync(body);
+      body = entry[format];
+      headers['Content-Encoding'] = format;
+    }
+    res.writeHead(200, { ...headers, 'Content-Length': body.length });
+    res.end(req.method === 'HEAD' ? undefined : body);
   });
 }
 

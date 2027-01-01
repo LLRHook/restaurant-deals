@@ -285,7 +285,30 @@ function getAreaChipClass(area) {
 /**
  * Bold, crisp stylized SVG food artwork (44x44) — show what you get at a glance.
  */
+// Keep the pure renderers self-contained for non-browser consumers. The
+// browser installs the fixed artwork once and reuses it across every section.
+const icons = new Set(['burger', 'chicken-sandwich', 'nuggets', 'fries', 'drink',
+  'pizza', 'cake', 'bag', 'ticket', 'sunrise', 'bites', 'bread', 'other']);
+let hasSprite = false;
+
+export function installPictograms(root) {
+  if (!root) return;
+  root.innerHTML = Array.from(icons, kind => {
+    const source = renderPictogramPaths(kind);
+    const shape = source.slice(source.indexOf('>') + 1, source.lastIndexOf('</svg>'));
+    return `<symbol id="food-${kind}" viewBox="0 0 44 44">${shape}</symbol>`;
+  }).join('');
+  hasSprite = true;
+}
+
 function renderPictogramSvg(kind, extraClass = '') {
+  if (!hasSprite) return renderPictogramPaths(kind, extraClass);
+  const id = icons.has(kind) ? kind : 'other';
+  const cls = extraClass ? 'picto-svg ' + extraClass : 'picto-svg';
+  return `<svg class="${cls}" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><use href="#food-${id}"/></svg>`;
+}
+
+function renderPictogramPaths(kind, extraClass = '') {
   const cls = extraClass ? `picto-svg ${extraClass}` : 'picto-svg';
   switch (kind) {
     case 'burger':
@@ -491,6 +514,95 @@ function renderComboVisualStage(offer) {
   `;
 }
 
+// Reconcile against the whole snapshot, never just the current area or search.
+export function restoreSavedOffers(raw, offers) {
+  const ids = JSON.parse(raw ?? '[]');
+  if (!Array.isArray(ids)) throw new TypeError('Expected saved offer IDs');
+  const available = new Set(offers.map(offer => offer.id));
+  const saved = new Set();
+  let missing = 0;
+  for (const id of new Set(ids)) {
+    if (typeof id !== 'string' || !id.trim()) continue;
+    if (available.has(id)) saved.add(id);
+    else missing++;
+  }
+  return { saved, missing };
+}
+
+// A badge may describe a discount, minimum spend or reward, not a meal price.
+export function listedPrice(offer) {
+  const pickup = offer.pickupOfferCalPerDollar?.priceUsd;
+  const ad = offer.illustrativeCalPerAdvDollar?.advertisedPriceUsd;
+  if (Number.isFinite(pickup) && pickup > 0) {
+    return { amount: formatUsd(pickup), basis: 'Pickup · pretax' };
+  }
+  if (Number.isFinite(ad) && ad > 0) {
+    return { amount: formatUsd(ad), basis: 'Advertised' };
+  }
+  return { amount: offer.badgeText || '—', basis: 'Total unknown' };
+}
+
+export function renderSavedComparison(offers, viewerIsoDate, snapshotDate) {
+  if (!offers.length) return '<p>No saves here yet. Choose Save on a deal to compare it here.</p>';
+
+  const rows = offers.map(offer => {
+    const price = listedPrice(offer);
+    const checked = offer.checkedDate || snapshotDate;
+    const stale = getSnapshotFreshness(checked, viewerIsoDate).isStale;
+    const temporal = getOfferTemporalStatus(offer, viewerIsoDate);
+    let expiry = 'End date unknown';
+    if (temporal.isPastObservedWindow) expiry = 'Past observed window';
+    if (offer.endDateStatus === 'verified' && offer.endDate) {
+      const end = formatIsoDate(offer.endDate);
+      expiry = temporal.isExpired ? `Expired ${end}` : `Ends ${end} · cutoff unknown`;
+    }
+    const checkLabel = offer.checkedDate ? 'Checked' : 'Snapshot';
+    const check = checked ? `${checkLabel} ${formatIsoDate(checked)}` : 'Check date unknown';
+    return `
+      <li>
+        <a href="#offer-${escapeHtml(encodeURIComponent(offer.id))}">
+          <span>${escapeHtml(offer.chain)} · ${escapeHtml(offer.areaLabel || offer.area)}</span>
+          <strong>${escapeHtml(offer.shortTitle || offer.title)}</strong>
+        </a>
+        <div class="saved-price">
+          <strong>${escapeHtml(price.amount)}</strong>
+          <span>${price.basis}</span>
+        </div>
+        <div class="saved-dates">
+          <span class="${temporal.isCurrent ? '' : 'saved-ended'}">${escapeHtml(expiry)}</span>
+          <span class="${stale ? 'saved-stale' : ''}">${stale ? 'Stale · ' : ''}${escapeHtml(check)}</span>
+        </div>
+      </li>`;
+  });
+  return `
+    <p>All saves in this area, regardless of filters. Check local prices and eligibility in the restaurant app.</p>
+    <ul>${rows.join('')}</ul>`;
+}
+
+export function offerSearchText(offer) {
+  return [
+    offer.chain,
+    offer.areaLabel,
+    offer.title,
+    offer.shortTitle,
+    offer.summary,
+    offer.priceDisclaimer,
+    offer.lunchNote,
+    offer.categoryLabel,
+    offer.badgeText,
+    offer.source,
+    offer.accountLocationDependence,
+    offer.startDateNote,
+    offer.endDateNote,
+    ...(offer.comboItems || []).map((i) => i.label),
+    ...(offer.foodTypes || []),
+    ...(offer.restrictions || [])
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+}
+
 export function filterOffers(offers, filters = {}) {
   const location = filters.location || 'all';
   const category = filters.category || 'all';
@@ -501,6 +613,7 @@ export function filterOffers(offers, filters = {}) {
   const lunchOnly = Boolean(filters.lunchOnly);
 
   return offers.filter((offer) => {
+    if (filters.savedOnly && !filters.saved?.has(offer.id)) return false;
     if (!matchesLocation(offer.area, location)) return false;
     if (category !== 'all' && offer.category !== category) return false;
     if (chain !== 'all' && offer.chain !== chain) return false;
@@ -512,28 +625,7 @@ export function filterOffers(offers, filters = {}) {
     if (lunchOnly && offer.lunchStatus !== 'eligible') return false;
 
     if (query) {
-      const haystack = [
-        offer.chain,
-        offer.areaLabel,
-        offer.title,
-        offer.shortTitle,
-        offer.summary,
-        offer.priceDisclaimer,
-        offer.lunchNote,
-        offer.categoryLabel,
-        offer.badgeText,
-        offer.source,
-        offer.accountLocationDependence,
-        offer.startDateNote,
-        offer.endDateNote,
-        ...(offer.comboItems || []).map((i) => i.label),
-        ...(offer.foodTypes || []),
-        ...(offer.restrictions || [])
-      ]
-        .filter(Boolean)
-        .join(' ')
-        .toLowerCase();
-
+      const haystack = filters.searchTerms?.get(offer) ?? offerSearchText(offer);
       if (!haystack.includes(query)) return false;
     }
 
@@ -624,10 +716,11 @@ function getMealCardVisuals(candidate) {
  * Visual-first ≥3,000-Calorie Meal Comparison:
  * Big food graphic + giant price + giant total calories at rest; full terms & caveats in Details drawer.
  */
-export function renderMealComparison(mealComparison, selectedLocation = 'fredericksburg') {
+export function renderMealComparison(mealComparison, selectedLocation = 'fredericksburg', asOf) {
   if (!mealComparison || !Array.isArray(mealComparison.candidates)) return '';
 
   const targetCal = mealComparison.targetCalories || 3000;
+  const old = asOf && getSnapshotFreshness(mealComparison.checkedDate, asOf).isStale;
 
   if (selectedLocation === 'king-george') {
     return `
@@ -671,7 +764,7 @@ export function renderMealComparison(mealComparison, selectedLocation = 'frederi
           <div class="visual-stage meal-stage" style="background: ${palette.bg}; --stage-accent: ${palette.accent};">
             <div class="stage-top">
               <span class="stage-chain">${escapeHtml(c.chain)}</span>
-              <span class="meal-status-pill ${statusCls}">${escapeHtml(v.shortStatus)}</span>
+              <span class="meal-status-pill ${statusCls}">${escapeHtml(old && c.status === 'confirmed' ? 'Checked ' + formatShortMonthDay(mealComparison.checkedDate) : v.shortStatus)}</span>
             </div>
             <div class="combo-row ${isMulti ? 'combo-row-4' : 'combo-row-2'}" aria-label="Meal visual">
               ${stageTiles}
@@ -792,8 +885,7 @@ export function renderFeaturedBanners(
               return `
                 <a
                   class="mini-banner"
-                  href="#offer-${escapeHtml(offer.id)}"
-                  aria-labelledby="banner-title-${escapeHtml(offer.id)}"
+                  href="#offer-${escapeHtml(encodeURIComponent(offer.id))}"
                   style="--banner-accent: ${escapeHtml(offer.chainColor || '#111')}; --stagger: ${idx};"
                 >
                   <div class="mini-banner-art" aria-hidden="true">
@@ -853,7 +945,44 @@ export function renderFeaturedBanners(
 /**
  * Visual-first Deal Cards: Big food graphic + title + total calories + chips; fine print inside Details.
  */
-export function renderOfferCards(offers, viewerIsoDate = getLocalIsoDate(), snapshotDate = '2026-12-21') {
+export function renderOfferDetails(offer, viewerIsoDate = getLocalIsoDate()) {
+  const dateInfo = getDateWindowDisplay(offer, viewerIsoDate);
+  const checkedFormatted = formatIsoDate(offer.checkedDate) || offer.checkedDate;
+  const restrictionsHtml = (offer.restrictions || [])
+    .map((item) => `<li>${escapeHtml(item)}</li>`)
+    .join('');
+  const illustrativeDetail = offer.illustrativeCalPerAdvDollar
+    ? `<p class="drawer-callout"><strong>Math (adv. price):</strong> ${escapeHtml(offer.illustrativeCalPerAdvDollar.formulaText)}. ${escapeHtml(offer.illustrativeCalPerAdvDollar.basisNote)}</p>`
+    : offer.pickupOfferCalPerDollar
+      ? `<p class="drawer-callout"><strong>Math (pretax):</strong> ${escapeHtml(offer.pickupOfferCalPerDollar.formulaText)}. ${escapeHtml(offer.pickupOfferCalPerDollar.basisNote)}</p>`
+      : '';
+
+  const priceDisclaimerHtml = offer.priceDisclaimer
+    ? `<p class="drawer-callout"><strong>Price caveat:</strong> ${escapeHtml(offer.priceDisclaimer)}</p>`
+    : '';
+  return `
+    <div class="card-drawer-body">
+      <p class="drawer-summary">${escapeHtml(offer.summary)}</p>
+      ${illustrativeDetail}
+      ${priceDisclaimerHtml}
+      <dl class="drawer-dates">
+        <div>
+          <dt>Start</dt>
+          <dd>${escapeHtml(dateInfo.startLabel)}</dd>
+        </div>
+        <div>
+          <dt>Expiry</dt>
+          <dd>${escapeHtml(dateInfo.endLabel)}</dd>
+        </div>
+      </dl>
+      <p><strong>Store / Eligibility:</strong> ${escapeHtml(offer.accountLocationDependence)}</p>
+      <ul class="restrictions-list">${restrictionsHtml}</ul>
+      <p class="stacking-note"><strong>Stacking:</strong> ${escapeHtml(offer.stackingNote)}</p>
+      <p class="drawer-prov"><strong>Sources:</strong> ${renderOfferSources(offer)} · Checked ${escapeHtml(checkedFormatted)}</p>
+    </div>`;
+}
+
+export function renderOfferCards(offers, viewerIsoDate = getLocalIsoDate(), snapshotDate = '2026-12-21', saved = new Set(), deferDrawers = false) {
   if (offers.length === 0) {
     return `
       <div class="empty-state" role="status">
@@ -866,16 +995,11 @@ export function renderOfferCards(offers, viewerIsoDate = getLocalIsoDate(), snap
   return offers
     .map((offer, idx) => {
       const dateInfo = getDateWindowDisplay(offer, viewerIsoDate);
-      const checkedFormatted = formatIsoDate(offer.checkedDate) || offer.checkedDate;
       const scopeIcon = offer.scopeType === 'national' ? '🌐' : '👤';
       const scopeLabel =
         offer.scopeType === 'national'
           ? 'National ad; local price varies'
           : 'Account & store dependent';
-
-      const restrictionsHtml = (offer.restrictions || [])
-        .map((item) => `<li>${escapeHtml(item)}</li>`)
-        .join('');
 
       const noDeliveryChip = offer.noDelivery
         ? '<span class="cond-chip cond-nodel" title="Not valid for delivery">🚫 Delivery</span>'
@@ -929,20 +1053,11 @@ export function renderOfferCards(offers, viewerIsoDate = getLocalIsoDate(), snap
           ? `<span class="cond-chip">Checked ${escapeHtml(formatShortMonthDay(offer.checkedDate))}</span>`
           : '';
 
-      const illustrativeDetail = offer.illustrativeCalPerAdvDollar
-        ? `<p class="drawer-callout"><strong>Math (adv. price):</strong> ${escapeHtml(offer.illustrativeCalPerAdvDollar.formulaText)}. ${escapeHtml(offer.illustrativeCalPerAdvDollar.basisNote)}</p>`
-        : offer.pickupOfferCalPerDollar
-          ? `<p class="drawer-callout"><strong>Math (pretax):</strong> ${escapeHtml(offer.pickupOfferCalPerDollar.formulaText)}. ${escapeHtml(offer.pickupOfferCalPerDollar.basisNote)}</p>`
-          : '';
-
-      const priceDisclaimerHtml = offer.priceDisclaimer
-        ? `<p class="drawer-callout"><strong>Price caveat:</strong> ${escapeHtml(offer.priceDisclaimer)}</p>`
-        : '';
-
       return `
         <article
           class="offer-card ${!dateInfo.isCurrent ? 'offer-card-expired' : ''}"
           id="offer-${escapeHtml(offer.id)}"
+          tabindex="-1"
           style="--stagger: ${idx};"
         >
           ${renderComboVisualStage(offer)}
@@ -950,12 +1065,20 @@ export function renderOfferCards(offers, viewerIsoDate = getLocalIsoDate(), snap
           <div class="offer-card-body">
             <div class="offer-head-line">
               <h3 class="offer-title">${escapeHtml(offer.shortTitle || offer.title)}</h3>
-              <span class="scope-icon" aria-label="${escapeHtml(scopeLabel)}" title="${escapeHtml(scopeLabel)}">${scopeIcon}</span>
+              <button type="button" class="save-offer" data-save-offer="${escapeHtml(offer.id)}"
+                aria-pressed="${saved.has(offer.id)}"
+                aria-label="${saved.has(offer.id) ? 'Saved' : 'Save'} ${escapeHtml(offer.chain)} · ${escapeHtml(offer.shortTitle || offer.title)}">
+                <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true">
+                  <path d="M3 1.5h10v15L8 13l-5 3.5z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"/>
+                </svg>
+                <span>${saved.has(offer.id) ? 'Saved' : 'Save'}</span>
+              </button>
             </div>
 
             ${inlineCalBar}
 
             <div class="offer-meta-row">
+              <span class="scope-icon" aria-label="${escapeHtml(scopeLabel)}" title="${escapeHtml(scopeLabel)}">${scopeIcon}</span>
               ${offer.areaLabel ? `<span class="${getAreaChipClass(offer.area)}">${escapeHtml(offer.areaLabel)}</span>` : ''}
               ${daypartHtml}
               <span class="expiry-chip ${dateInfo.statusClass}" title="${escapeHtml(dateInfo.endLabel)}">${escapeHtml(dateInfo.chipText)}</span>
@@ -966,25 +1089,7 @@ export function renderOfferCards(offers, viewerIsoDate = getLocalIsoDate(), snap
             <div class="card-foot-bar">
               <details class="card-drawer">
                 <summary>Details</summary>
-                <div class="card-drawer-body">
-                  <p class="drawer-summary">${escapeHtml(offer.summary)}</p>
-                  ${illustrativeDetail}
-                  ${priceDisclaimerHtml}
-                  <dl class="drawer-dates">
-                    <div>
-                      <dt>Start</dt>
-                      <dd>${escapeHtml(dateInfo.startLabel)}</dd>
-                    </div>
-                    <div>
-                      <dt>Expiry</dt>
-                      <dd>${escapeHtml(dateInfo.endLabel)}</dd>
-                    </div>
-                  </dl>
-                  <p><strong>Store / Eligibility:</strong> ${escapeHtml(offer.accountLocationDependence)}</p>
-                  <ul class="restrictions-list">${restrictionsHtml}</ul>
-                  <p class="stacking-note"><strong>Stacking:</strong> ${escapeHtml(offer.stackingNote)}</p>
-                  <p class="drawer-prov"><strong>Sources:</strong> ${renderOfferSources(offer)} · Checked ${escapeHtml(checkedFormatted)}</p>
-                </div>
+                ${deferDrawers ? '' : renderOfferDetails(offer, viewerIsoDate)}
               </details>
               <div class="card-foot-link">${footerSourceHtml}</div>
             </div>
