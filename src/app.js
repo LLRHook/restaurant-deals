@@ -15,8 +15,13 @@ import {
   renderOfferCards,
   renderPickupOfferCalCards,
   renderRedemptionSnapshots,
-  renderStaleBanner
+  renderSavedComparison,
+  renderStaleBanner,
+  restoreSavedOffers
 } from './render.js';
+
+const SAVED_KEY = 'valueledger.saved-offers.v1';
+const TEMPORARY_NOTE = 'Storage unavailable. Changes last only until you reload this page.';
 
 const LOCATION_UI_META = {
   fredericksburg: {
@@ -43,6 +48,10 @@ const state = {
   data: null,
   scopedOffers: [],
   cards: [],
+  saved: new Set(),
+  savedOnly: false,
+  storage: null,
+  storageNote: '',
   viewerIsoDate: getLocalIsoDate(),
   location: 'fredericksburg',
   category: 'all',
@@ -187,6 +196,74 @@ function syncFilterButtonStates() {
   if (lunchCheckbox) lunchCheckbox.checked = state.lunchOnly;
 }
 
+function loadShortlist() {
+  let raw;
+  try {
+    raw = localStorage.getItem(SAVED_KEY);
+    // Never overwrite a shortlist we couldn't access.
+    state.storage = localStorage;
+  } catch {
+    state.storageNote = TEMPORARY_NOTE;
+    return;
+  }
+  try {
+    const { saved, missing } = restoreSavedOffers(raw, state.data.offers);
+    state.saved = saved;
+    if (missing) {
+      state.storageNote = `${missing} saved ${missing === 1 ? 'offer is' : 'offers are'} missing from this snapshot.`;
+    }
+  } catch {
+    state.storageNote = 'Could not read your shortlist. Save a deal to start a new one.';
+  }
+}
+
+// Search and filter changes never rebuild this list or touch browser storage.
+function renderShortlist() {
+  const list = document.getElementById('saved-list');
+  if (!list) return;
+  const here = state.scopedOffers.filter(offer => state.saved.has(offer.id));
+  document.getElementById('saved-count').textContent = state.saved.size;
+  document.getElementById('saved-area-count').textContent = `(${here.length})`;
+  list.innerHTML = renderSavedComparison(here, state.viewerIsoDate, state.data.meta.lastChecked);
+  if (here.length < state.saved.size) {
+    const hint = document.createElement('p');
+    hint.textContent = 'Choose All in the area selector to include your other saves.';
+    list.append(hint);
+  }
+  const note = document.getElementById('storage-note');
+  note.hidden = !state.storageNote;
+  note.textContent = state.storageNote;
+  document.getElementById('saved-temporary').hidden = Boolean(state.storage);
+}
+
+function toggleSaved(button) {
+  const id = button.dataset.saveOffer;
+  const removing = state.saved.delete(id);
+  if (!removing) state.saved.add(id);
+  button.setAttribute('aria-pressed', String(!removing));
+  button.querySelector('span').textContent = removing ? 'Save' : 'Saved';
+  if (state.storage) {
+    try {
+      state.storage.setItem(SAVED_KEY, JSON.stringify([...state.saved]));
+      state.storageNote = '';
+    } catch {
+      state.storage = null;
+      state.storageNote = TEMPORARY_NOTE;
+    }
+  }
+  renderShortlist();
+  const status = document.getElementById('save-status');
+  status.textContent = `${removing ? 'Removed from shortlist' : 'Saved'}. ${state.saved.size} saved. ${state.storageNote}`;
+  if (state.savedOnly) {
+    const index = state.cards.indexOf(button.closest('.offer-card'));
+    renderOffersView();
+    // The focused card just disappeared. Prefer the next visible card, then the previous one.
+    const neighbor = state.cards.find((card, i) => i > index && !card.hidden)
+      || state.cards.findLast(card => !card.hidden);
+    (neighbor?.querySelector('[data-save-offer]') || document.getElementById('saved-only')).focus();
+  }
+}
+
 function renderLocationScopedSections() {
   const ui = LOCATION_UI_META[state.location] || LOCATION_UI_META.fredericksburg;
 
@@ -235,10 +312,11 @@ function renderLocationScopedSections() {
   const grid = document.getElementById('offers-grid');
   if (grid) {
     grid.innerHTML = state.scopedOffers.length
-      ? renderOfferCards(state.scopedOffers, state.viewerIsoDate, state.data.meta.lastChecked)
+      ? renderOfferCards(state.scopedOffers, state.viewerIsoDate, state.data.meta.lastChecked, state.saved)
       : '';
     state.cards = Array.from(grid.querySelectorAll('.offer-card'));
   }
+  renderShortlist();
   renderOffersView(true);
 }
 
@@ -258,6 +336,12 @@ function renderOffersView(initial = false) {
   }
   const empty = document.getElementById('offers-empty');
   if (empty) empty.hidden = filtered.length > 0;
+  const hint = document.getElementById('empty-hint');
+  if (hint && !filtered.length) {
+    hint.textContent = !state.savedOnly ? 'Reset filters to see all deals.'
+      : !state.saved.size ? 'Turn off Saved only and choose Save on a deal.'
+      : 'No saved deals match. Check your area or reset filters. Your saves will stay.';
+  }
 
   const countEl = document.getElementById('offers-result-count');
   if (countEl) {
@@ -274,6 +358,7 @@ function renderOffersView(initial = false) {
       state.chain !== 'all' ||
       state.foodType !== 'all' ||
       state.query.trim() !== '' ||
+      state.savedOnly ||
       state.verifiedEndOnly ||
       state.lunchOnly;
     resetBtn.hidden = !hasFilter;
@@ -297,11 +382,25 @@ function renderCalorieView() {
 }
 
 function bindEvents() {
+  const savedOnly = document.getElementById('saved-only');
+  savedOnly?.addEventListener('change', () => {
+    state.savedOnly = savedOnly.checked;
+    renderOffersView();
+  });
+  document.getElementById('saved-link')?.addEventListener('click', () => {
+    document.getElementById('saved-comparison').open = true;
+  });
   document.addEventListener('click', (event) => {
-    const banner = event.target.closest('#featured-banners a[href^="#offer-"]');
-    if (banner && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-      // Restore the banner target before the browser follows the fragment.
-      if (document.getElementById(banner.hash.slice(1))?.hidden) resetFilters();
+    const saveButton = event.target.closest('[data-save-offer]');
+    if (saveButton) {
+      toggleSaved(saveButton);
+      return;
+    }
+
+    const link = event.target.closest('#featured-banners a[href^="#offer-"], #saved-list a[href^="#offer-"]');
+    if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      // Restore the target before the browser follows the fragment.
+      if (document.getElementById(decodeURIComponent(link.hash.slice(1)))?.hidden) resetFilters();
       return;
     }
 
@@ -375,6 +474,8 @@ function bindEvents() {
     state.query = '';
     state.verifiedEndOnly = false;
     state.lunchOnly = false;
+    state.savedOnly = false;
+    if (savedOnly) savedOnly.checked = false;
     if (searchInput) searchInput.value = '';
     if (verifiedCheckbox) verifiedCheckbox.checked = false;
     if (lunchCheckbox) lunchCheckbox.checked = false;
@@ -390,6 +491,7 @@ async function init() {
   try {
     state.data = await loadDealsData();
     state.location = state.data.meta.defaultLocation || 'fredericksburg';
+    loadShortlist();
     renderStaticMeta(state.data);
     bindEvents();
     renderLocationScopedSections();

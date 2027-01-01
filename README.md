@@ -11,8 +11,17 @@ A zero-dependency, mobile-responsive static website for scanning fast-food deals
 - **Location Selector (`Fredericksburg` | `King George` | `All`)**: Keeps Fredericksburg and King George store findings strictly separate, defaulting to Fredericksburg.
 - **3,000+ Cal Meal Comparison (No Upper Cap)**: Visual combo cards showing price, total calories, `Cal/$`, and progress against the 3,000 Cal minimum, distinguishing **Confirmed** cart/carryout candidates from **Conditional** and **Unverified** options.
 - **Visual Deal Directory & Top Banners**: Custom SVG combo artwork, category/food/chain/search filters, lunch-not-excluded and verified-end-date toggles, stale-snapshot detection, and expired/past-window archiving.
+- **Local shortlist** — Choose **Save** on any deal, then **Saved** in the header to compare prices. **Saved only** filters the cards alongside search and the other filters. Reset keeps your bookmarks.
 - **Cal / $1 Visual Bars**: Separates local carryout/pickup checks, national advertised meal deals, and Washington, DC reference snapshots.
 - **Points & Reward Menus**: Unranked observed balances and redemption tiers across chains (never equating points across programs).
+
+## Comparing saved deals
+
+The header counts all saved offers. The comparison shows every save in the selected area, even when a search hides its card. Choose **All** to include other areas. Select a comparison row to jump to the deal and review its conditions.
+
+Prices distinguish pretax pickup amounts from advertised amounts. Without either figure, the row shows the original offer badge and **Total unknown**. A discount or a minimum purchase does not establish the meal cost. **Stale** means the offer was checked before today, using the snapshot date when the individual date is missing. A passed countdown window is distinct from a verified expiry.
+
+Only offer IDs are stored in this browser. Missing IDs are flagged and dropped on the next edit. If storage is blocked, changes last until reload. To remove a bookmark, select **Saved** on its card.
 
 ## Project Structure
 
@@ -26,6 +35,7 @@ A zero-dependency, mobile-responsive static website for scanning fast-food deals
 - `scripts/build.mjs` — Validates data and writes the static `dist/` output. Rebuild and publish the HTML and JSON together for every snapshot update.
 - `scripts/preview.mjs` — Zero-dependency local HTTP preview server for `dist/`.
 - `tests/deals.test.mjs` — Automated unit, rendering, location-separation, privacy, and live `dist/` HTTP smoke tests (`node --test`).
+- `tests/shortlist.test.mjs` and `tests/shortlist.browser.mjs` — Fictional fixtures for pricing, filtering, saved state and offline interactions.
 - `vercel.json` — Vercel static build configuration (`npm run build` -> `dist`).
 
 ## Local Development
@@ -45,6 +55,8 @@ npm test
 # Serve dist/ locally (http://127.0.0.1:4173)
 npm run preview
 ```
+
+To check the shortlist alone without building or reading the directory dataset, run `node --test tests/shortlist.test.mjs`. The optional browser check uses an existing `playwright-core` installation and cached Chromium. If installed elsewhere, point `NODE_PATH` at its containing `node_modules` directory and run `node tests/shortlist.browser.mjs`. It intercepts requests in isolated offline contexts and needs no server.
 
 ## Updating Deals
 

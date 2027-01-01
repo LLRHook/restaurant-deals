@@ -491,6 +491,71 @@ function renderComboVisualStage(offer) {
   `;
 }
 
+// Reconcile against the whole snapshot, never just the current area or search.
+export function restoreSavedOffers(raw, offers) {
+  const ids = JSON.parse(raw ?? '[]');
+  if (!Array.isArray(ids)) throw new TypeError('Expected saved offer IDs');
+  const available = new Set(offers.map(offer => offer.id));
+  const saved = new Set();
+  let missing = 0;
+  for (const id of new Set(ids)) {
+    if (typeof id !== 'string' || !id.trim()) continue;
+    if (available.has(id)) saved.add(id);
+    else missing++;
+  }
+  return { saved, missing };
+}
+
+// A badge may describe a discount, minimum spend or reward, not a meal price.
+export function listedPrice(offer) {
+  const pickup = offer.pickupOfferCalPerDollar?.priceUsd;
+  const ad = offer.illustrativeCalPerAdvDollar?.advertisedPriceUsd;
+  if (Number.isFinite(pickup) && pickup > 0) {
+    return { amount: formatUsd(pickup), basis: 'Pickup · pretax' };
+  }
+  if (Number.isFinite(ad) && ad > 0) {
+    return { amount: formatUsd(ad), basis: 'Advertised' };
+  }
+  return { amount: offer.badgeText || '—', basis: 'Total unknown' };
+}
+
+export function renderSavedComparison(offers, viewerIsoDate, snapshotDate) {
+  if (!offers.length) return '<p>No saves here yet. Choose Save on a deal to compare it here.</p>';
+
+  const rows = offers.map(offer => {
+    const price = listedPrice(offer);
+    const checked = offer.checkedDate || snapshotDate;
+    const stale = getSnapshotFreshness(checked, viewerIsoDate).isStale;
+    const temporal = getOfferTemporalStatus(offer, viewerIsoDate);
+    let expiry = 'End date unknown';
+    if (temporal.isPastObservedWindow) expiry = 'Past observed window';
+    if (offer.endDateStatus === 'verified' && offer.endDate) {
+      const end = formatIsoDate(offer.endDate);
+      expiry = temporal.isExpired ? `Expired ${end}` : `Ends ${end} · cutoff unknown`;
+    }
+    const checkLabel = offer.checkedDate ? 'Checked' : 'Snapshot';
+    const check = checked ? `${checkLabel} ${formatIsoDate(checked)}` : 'Check date unknown';
+    return `
+      <li>
+        <a href="#offer-${escapeHtml(encodeURIComponent(offer.id))}">
+          <span>${escapeHtml(offer.chain)} · ${escapeHtml(offer.areaLabel || offer.area)}</span>
+          <strong>${escapeHtml(offer.shortTitle || offer.title)}</strong>
+        </a>
+        <div class="saved-price">
+          <strong>${escapeHtml(price.amount)}</strong>
+          <span>${price.basis}</span>
+        </div>
+        <div class="saved-dates">
+          <span class="${temporal.isCurrent ? '' : 'saved-ended'}">${escapeHtml(expiry)}</span>
+          <span class="${stale ? 'saved-stale' : ''}">${stale ? 'Stale · ' : ''}${escapeHtml(check)}</span>
+        </div>
+      </li>`;
+  });
+  return `
+    <p>All saves in this area, regardless of filters. Check local prices and eligibility in the restaurant app.</p>
+    <ul>${rows.join('')}</ul>`;
+}
+
 export function filterOffers(offers, filters = {}) {
   const location = filters.location || 'all';
   const category = filters.category || 'all';
@@ -501,6 +566,7 @@ export function filterOffers(offers, filters = {}) {
   const lunchOnly = Boolean(filters.lunchOnly);
 
   return offers.filter((offer) => {
+    if (filters.savedOnly && !filters.saved?.has(offer.id)) return false;
     if (!matchesLocation(offer.area, location)) return false;
     if (category !== 'all' && offer.category !== category) return false;
     if (chain !== 'all' && offer.chain !== chain) return false;
@@ -792,7 +858,7 @@ export function renderFeaturedBanners(
               return `
                 <a
                   class="mini-banner"
-                  href="#offer-${escapeHtml(offer.id)}"
+                  href="#offer-${escapeHtml(encodeURIComponent(offer.id))}"
                   aria-labelledby="banner-title-${escapeHtml(offer.id)}"
                   style="--banner-accent: ${escapeHtml(offer.chainColor || '#111')}; --stagger: ${idx};"
                 >
@@ -853,7 +919,7 @@ export function renderFeaturedBanners(
 /**
  * Visual-first Deal Cards: Big food graphic + title + total calories + chips; fine print inside Details.
  */
-export function renderOfferCards(offers, viewerIsoDate = getLocalIsoDate(), snapshotDate = '2026-12-21') {
+export function renderOfferCards(offers, viewerIsoDate = getLocalIsoDate(), snapshotDate = '2026-12-21', saved = new Set()) {
   if (offers.length === 0) {
     return `
       <div class="empty-state" role="status">
@@ -943,6 +1009,7 @@ export function renderOfferCards(offers, viewerIsoDate = getLocalIsoDate(), snap
         <article
           class="offer-card ${!dateInfo.isCurrent ? 'offer-card-expired' : ''}"
           id="offer-${escapeHtml(offer.id)}"
+          tabindex="-1"
           style="--stagger: ${idx};"
         >
           ${renderComboVisualStage(offer)}
@@ -950,12 +1017,20 @@ export function renderOfferCards(offers, viewerIsoDate = getLocalIsoDate(), snap
           <div class="offer-card-body">
             <div class="offer-head-line">
               <h3 class="offer-title">${escapeHtml(offer.shortTitle || offer.title)}</h3>
-              <span class="scope-icon" aria-label="${escapeHtml(scopeLabel)}" title="${escapeHtml(scopeLabel)}">${scopeIcon}</span>
+              <button type="button" class="save-offer" data-save-offer="${escapeHtml(offer.id)}"
+                aria-pressed="${saved.has(offer.id)}"
+                aria-label="Save ${escapeHtml(offer.chain)} · ${escapeHtml(offer.shortTitle || offer.title)}">
+                <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true">
+                  <path d="M3 1.5h10v15L8 13l-5 3.5z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"/>
+                </svg>
+                <span>${saved.has(offer.id) ? 'Saved' : 'Save'}</span>
+              </button>
             </div>
 
             ${inlineCalBar}
 
             <div class="offer-meta-row">
+              <span class="scope-icon" aria-label="${escapeHtml(scopeLabel)}" title="${escapeHtml(scopeLabel)}">${scopeIcon}</span>
               ${offer.areaLabel ? `<span class="${getAreaChipClass(offer.area)}">${escapeHtml(offer.areaLabel)}</span>` : ''}
               ${daypartHtml}
               <span class="expiry-chip ${dateInfo.statusClass}" title="${escapeHtml(dateInfo.endLabel)}">${escapeHtml(dateInfo.chipText)}</span>

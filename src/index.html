@@ -42,6 +42,7 @@
         <a href="#banners">Top</a>
         <a href="#meal-target">3,000+ Cal</a>
         <a href="#deals-directory">Deals</a>
+        <a href="#shortlist" id="saved-link">Saved <span id="saved-count">0</span><span id="saved-temporary" hidden> · Temporary</span></a>
         <a href="#calorie-reference">Cal/$</a>
         <a href="#nearby-chains">Nearby</a>
         <a href="#loyalty-programs">Points</a>
@@ -110,6 +111,19 @@
           </details>
         </div>
 
+        <div class="shortlist" id="shortlist">
+          <details id="saved-comparison">
+            <summary>Compare saved <span id="saved-area-count"></span></summary>
+            <div id="saved-list"></div>
+          </details>
+          <label class="toggle-chip">
+            <input type="checkbox" id="saved-only" autocomplete="off" aria-controls="offers-grid" />
+            Saved only
+          </label>
+          <p id="storage-note" hidden></p>
+          <span class="sr-only" id="save-status" role="status"></span>
+        </div>
+
         <div class="toolbar" role="region" aria-label="Filter deals">
           <div class="toolbar-row">
             <div class="pill-group" role="group" aria-label="Category">
@@ -152,7 +166,7 @@
         <div class="offers-grid" id="offers-grid"></div>
         <div class="empty-state" id="offers-empty" role="status" hidden>
           <h3>No matching deals</h3>
-          <p>Reset filters to see all deals.</p>
+          <p id="empty-hint">Reset filters to see all deals.</p>
         </div>
       </div>
     </section>
