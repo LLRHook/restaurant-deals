@@ -1204,6 +1204,7 @@ summary:focus-visible {
 }
 
 .offer-card-expired {
+  opacity: 0.78;
   border-color: var(--danger-border);
 }
 
